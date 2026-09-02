@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thermal Vital Sign Analyzer</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --panel-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --accent-color: #bb86fc;
+            --accent-hover: #9965f4;
+            --danger-color: #cf6679;
+            --warning-color: #ffb74d;
+            --success-color: #81c784;
+            --border-color: #333;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        .panel {
+            background-color: var(--panel-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover, .upload-area.dragover {
+            border-color: var(--accent-color);
+            background-color: rgba(187, 134, 252, 0.1);
+        }
+
+        #fileInput, #videoInput {
+            display: none;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        button:disabled {
+            background-color: #555;
+            cursor: not-allowed;
+            color: #888;
+        }
+
+        #clearBtn {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+        }
+        
+        #clearBtn:hover {
+            background-color: #333;
+        }
+
+        .main-results {
+            display: none;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .image-container {
+            text-align: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .card {
+            background-color: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .card.danger {
+            border-left-color: var(--danger-color);
+        }
+
+        .card.warning {
+            border-left-color: var(--warning-color);
+        }
+
+        .card.success {
+            border-left-color: var(--success-color);
+        }
+
+        .card h3 {
+            margin: 0 0 10px 0;
+            font-size: 0.9em;
+            color: #aaa;
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .card .subtext {
+            font-size: 0.75em;
+            font-weight: normal;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        .debug-panel {
+            display: none;
+            margin-top: 30px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .debug-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .debug-item {
+            text-align: center;
+        }
+
+        .debug-item img {
+            width: 100%;
+            background-color: #000;
+            border: 1px solid var(--border-color);
+            min-height: 150px;
+            display: block;
+        }
+
+        .debug-item p {
+            font-size: 0.85em;
+            margin-top: 8px;
+            color: #bbb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        .error-message {
+            color: var(--danger-color);
+            background-color: rgba(207, 102, 121, 0.1);
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+            border-left: 4px solid var(--danger-color);
+        }
+
+        .status-panel {
+            margin-top: 20px;
+            background-color: rgba(187, 134, 252, 0.08);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .unimplemented-panel {
+            margin-top: 20px;
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 4px solid #555;
+            color: #777;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.7em;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 8px;
+            vertical-align: middle;
+            font-weight: bold;
+        }
+        
+        .badge-calibrated {
+            background-color: #03dac6;
+            color: #000;
+        }
+
+        .badge-rule {
+            background-color: var(--accent-color);
+            color: #000;
+        }
+
+        .badge-exp {
+            background-color: #ffb74d;
+            color: #000;
+        }
+
+        .badge-not-impl {
+            background-color: #444;
+            color: #aaa;
+        }
+
+        .image-error {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 150px;
+            background-color: #333;
+            color: var(--danger-color);
+            font-size: 0.9em;
+            border: 1px solid var(--danger-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Thermal Vital Sign Analyzer</h1>
+            <p>Non-contact temperature, respiratory & experimental pulse monitoring</p>
+        </header>
+
+        <div id="errorBox" class="error-message"></div>
+
+        <div class="panel">
+            <div style="display: flex; gap: 20px;">
+                <div class="upload-area" id="uploadArea" style="flex: 1;">
+                    <p>📷 Drag & Drop thermal <strong>IMAGE</strong> here or <strong>click to browse</strong></p>
+                    <input type="file" id="fileInput" accept="image/png, image/jpeg, image/jpg">
+                    <p id="fileName" style="color: var(--accent-color); font-weight: bold; margin-top: 5px;"></p>
+                </div>
+                
+                <div class="upload-area" id="uploadVideoArea" style="flex: 1; border-color: #555;">
+                    <p>🎥 Drag & Drop thermal <strong>VIDEO</strong> (for RR & Pulse) or <strong>click to browse</strong></p>
+                    <input type="file" id="videoInput" accept="video/mp4, video/avi, video/mov, video/webm">
+                    <p id="videoName" style="color: #81c784; font-weight: bold; margin-top: 5px;"></p>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <div>
+                    <input type="checkbox" id="debugToggle">
+                    <label for="debugToggle">Show Pipeline Debug View</label>
+                </div>
+                <div>
+                    <button id="clearBtn">Clear</button>
+                    <button id="analyzeBtn" disabled>Analyze Inputs</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mainResults" class="panel main-results">
+            <div class="image-container">
+                <h3>Annotated Thermal Image</h3>
+                <img id="annotatedImage" src="" alt="Result Image">
+                <div class="subtext" style="margin-top: 8px;">ROI boxes: Green = Face/Neck | Yellow = Forehead | Magenta = Inner Canthus</div>
+            </div>
+            
+            <div>
+                <h3>Calibrated Measurements & Vitals</h3>
+                <div class="cards">
+                    <div class="card">
+                        <h3>Face/Neck Oral Temp</h3>
+                        <p id="resFaceC">-- °C</p>
+                        <div class="subtext">Estimated Core / Oral</div>
+                    </div>
+                    <div class="card">
+                        <h3>Forehead Oral Temp <span class="badge badge-calibrated">Calibrated</span></h3>
+                        <p id="resForeheadC">-- °C</p>
+                        <div class="subtext">Fitted regression (UCI dataset)</div>
+                    </div>
+                    <div class="card">
+                        <h3>Inner Canthus Oral Temp</h3>
+                        <p id="resCanthusC">-- °C</p>
+                        <div class="subtext">Core proxy ROI</div>
+                    </div>
+                    <div class="card" id="feverCard">
+                        <h3>Fever Status</h3>
+                        <p id="resFever">--</p>
+                        <div class="subtext">Threshold: 37.5 °C (Oral)</div>
+                    </div>
+                    <div class="card">
+                        <h3>Respiratory Rate <span id="resRRBadge" class="badge badge-exp">Unvalidated</span></h3>
+                        <p id="resRR">-- bpm</p>
+                        <div id="resRRNote" class="subtext">Real-world accuracy unknown — not validated against ground truth.</div>
+                    </div>
+                    <div class="card">
+                        <h3>Pulse Rate <span id="resPulseBadge" class="badge badge-exp">Experimental</span></h3>
+                        <p id="resPulse">-- bpm</p>
+                        <div id="resPulseNote" class="subtext">Experimental — unvalidated against ground truth.</div>
+                    </div>
+                </div>
+
+                <div class="card status-panel">
+                    <h3>Rule-Based Status Flags <span class="badge badge-rule">Not a Diagnosis</span></h3>
+                    <p id="resStatusText" style="font-size: 1.05em; font-weight: normal; margin-top: 5px;">Awaiting analysis input...</p>
+                    <div id="resActionRec" class="subtext" style="margin-top: 8px; color: #bbb;">Upload an image or video to evaluate.</div>
+                </div>
+
+                <div class="card" style="margin-top: 15px; background-color: rgba(255, 183, 77, 0.08); border-left: 4px solid var(--warning-color);">
+                    <h3 style="color: var(--warning-color);">⚠️ Fever Threshold Sensitivity & Risk Notice</h3>
+                    <p style="font-size: 0.88em; font-weight: normal; color: #ddd; margin: 5px 0 0 0;">
+                        <strong>Calibration Output Compression Risk:</strong> The fitted dataset regression formula (slope = 0.2508) compresses output values into a narrow band near the low-grade fever threshold (37.5°C). Any skin reading above 36.65°C maps above 37.50°C. With R² = 0.19 on the source dataset, this causes a systematic bias toward false positive fever flags. This calibration requires validation across multiple distinct subjects (including known normal and febrile controls) before relying on it for screening.
+                    </p>
+                </div>
+
+                <div class="card unimplemented-panel">
+                    <h3>Scope Boundaries <span class="badge badge-not-impl">Not Implemented</span></h3>
+                    <p style="font-size: 0.9em; font-weight: normal; margin-bottom: 5px;">SpO₂ (Blood Oxygen): <span style="color: #777;">Not Implemented — impossible via thermal imaging (physics limitation)</span></p>
+                    <p style="font-size: 0.9em; font-weight: normal;">ML Disease Prediction: <span style="color: #777;">Out of Scope — replaced by rule-based threshold flags</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="debugPanel" class="panel debug-panel">
+            <h3>Pipeline Debug Information</h3>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Region</th>
+                        <th>Skin Temp (°C)</th>
+                        <th>Estimated Oral (°C)</th>
+                        <th>Pixel Count</th>
+                        <th>Status / Fallback Stage</th>
+                    </tr>
+                </thead>
+                <tbody id="debugTableBody">
+                </tbody>
+            </table>
+
+            <div class="debug-grid">
+                <div class="debug-item">
+                    <img id="dbgOriginal" alt="Original" onerror="imgError(this, 'Original')">
+                    <p>1. Original Thermal</p>
+                </div>
+                <div class="debug-item">
+                    <img id="dbgInitial" alt="Initial Mask" onerror="imgError(this, 'Initial')">
+                    <p>2. Initial Mask</p>
+                </div>
+                <div class="debug-item">
+                    <img id="dbgRefined" alt="Refined Mask" onerror="imgError(this, 'Refined')">
+                    <p>3. Refined Mask</p>
+                </div>
+                <div class="debug-item">
+                    <img id="dbgFaceNeck" alt="Face Neck Mask" onerror="imgError(this, 'FaceNeck')">
+                    <p>4. Face/Neck Mask</p>
+                </div>
+                <div class="debug-item">
+                    <img id="dbgWhiteBg" alt="White BG" onerror="imgError(this, 'WhiteBG')">
+                    <p>5. Face on White BG</p>
+                </div>
+                <div class="debug-item">
+                    <img id="dbgForehead" alt="Forehead Mask" onerror="imgError(this, 'Forehead')">
+                    <p>6. Forehead Mask (ANDed)</p>
+                </div>
+                <div class="debug-item">
+                    <img id="dbgCanthus" alt="Inner Canthus Mask" onerror="imgError(this, 'InnerCanthus')">
+                    <p>7. Inner Canthus Mask</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://127.0.0.1:5051';
+        
+        const uploadArea = document.getElementById('uploadArea');
+        const uploadVideoArea = document.getElementById('uploadVideoArea');
+        const fileInput = document.getElementById('fileInput');
+        const videoInput = document.getElementById('videoInput');
+        const fileNameDisplay = document.getElementById('fileName');
+        const videoNameDisplay = document.getElementById('videoName');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const debugToggle = document.getElementById('debugToggle');
+        const errorBox = document.getElementById('errorBox');
+        
+        let currentFile = null;
+        let currentVideoFile = null;
+        let lastRRValue = null;
+
+        const IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'bmp', 'tif', 'tiff'];
+        const VIDEO_EXTENSIONS = ['mp4', 'avi', 'mov', 'webm', 'mkv'];
+
+        function getFileExtension(filename) {
+            return (filename || '').split('.').pop().toLowerCase();
+        }
+
+        function isImageFile(file) {
+            const ext = getFileExtension(file.name);
+            return IMAGE_EXTENSIONS.includes(ext) || file.type.startsWith('image/');
+        }
+
+        function isVideoFile(file) {
+            const ext = getFileExtension(file.name);
+            return VIDEO_EXTENSIONS.includes(ext) || file.type.startsWith('video/');
+        }
+
+        // Image file handling
+        uploadArea.addEventListener('click', (e) => {
+            if (e.target === fileInput) return;
+            fileInput.click();
+        });
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            uploadArea.classList.add('dragover');
+        });
+        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            uploadArea.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                handleFile(e.dataTransfer.files[0]);
+            }
+        });
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            if (!isImageFile(file)) {
+                if (isVideoFile(file)) {
+                    showWarning(`"${file.name}" is a video file. Please drop it in the VIDEO zone (right side), not the IMAGE zone.`);
+                } else {
+                    showWarning(`"${file.name}" is not a supported image format. Supported: ${IMAGE_EXTENSIONS.join(', ')}`);
+                }
+                return;
+            }
+            currentFile = file;
+            fileNameDisplay.textContent = `Selected Image: ${file.name}`;
+            analyzeBtn.disabled = false;
+        }
+
+        // Video file handling
+        uploadVideoArea.addEventListener('click', (e) => {
+            if (e.target === videoInput) return;
+            videoInput.click();
+        });
+        uploadVideoArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            uploadVideoArea.classList.add('dragover');
+        });
+        uploadVideoArea.addEventListener('dragleave', () => uploadVideoArea.classList.remove('dragover'));
+        uploadVideoArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            uploadVideoArea.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                handleVideoFile(e.dataTransfer.files[0]);
+            }
+        });
+        videoInput.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                handleVideoFile(e.target.files[0]);
+            }
+        });
+
+        function handleVideoFile(file) {
+            if (!isVideoFile(file)) {
+                if (isImageFile(file)) {
+                    showWarning(`"${file.name}" is an image file. Please drop it in the IMAGE zone (left side), not the VIDEO zone.`);
+                } else {
+                    showWarning(`"${file.name}" is not a supported video format. Supported: ${VIDEO_EXTENSIONS.join(', ')}`);
+                }
+                return;
+            }
+            currentVideoFile = file;
+            videoNameDisplay.textContent = `Selected Video: ${file.name}`;
+            analyzeBtn.disabled = false;
+        }
+
+        clearBtn.addEventListener('click', () => {
+            currentFile = null;
+            currentVideoFile = null;
+            lastRRValue = null;
+            fileInput.value = '';
+            videoInput.value = '';
+            fileNameDisplay.textContent = '';
+            videoNameDisplay.textContent = '';
+            analyzeBtn.disabled = true;
+            document.getElementById('mainResults').style.display = 'none';
+            document.getElementById('debugPanel').style.display = 'none';
+            errorBox.style.display = 'none';
+        });
+        
+        debugToggle.addEventListener('change', () => {
+            const panel = document.getElementById('debugPanel');
+            if (document.getElementById('mainResults').style.display === 'grid') {
+                panel.style.display = debugToggle.checked ? 'block' : 'none';
+            }
+        });
+
+        function imgError(imgElement, name) {
+            imgElement.outerHTML = `<div class="image-error">Failed to load ${name}</div>`;
+        }
+
+        analyzeBtn.addEventListener('click', async () => {
+            if (!currentFile && !currentVideoFile) return;
+            
+            analyzeBtn.disabled = true;
+            analyzeBtn.textContent = 'Processing...';
+            errorBox.style.display = 'none';
+            
+            let imageData = null;
+            let videoData = null;
+            
+            // 1. Process Video if uploaded
+            if (currentVideoFile) {
+                const videoFormData = new FormData();
+                videoFormData.append('video', currentVideoFile);
+                try {
+                    const videoResp = await fetch(`${API_BASE}/api/analyze/video`, {
+                        method: 'POST',
+                        body: videoFormData
+                    });
+                    videoData = await videoResp.json();
+                    if (!videoResp.ok && !videoData.respiratory_rate_bpm) {
+                        throw new Error(videoData.error || 'Video analysis failed');
+                    }
+                    if (videoData.respiratory_rate_bpm) {
+                        lastRRValue = videoData.respiratory_rate_bpm;
+                    }
+                } catch (err) {
+                    showWarning(`Video Processing Warning: ${err.message}`);
+                }
+            }
+
+            // 2. Process Image if uploaded
+            if (currentFile) {
+                const isDebug = debugToggle.checked;
+                const endpoint = isDebug ? '/api/analyze/debug' : '/api/analyze';
+                
+                const formData = new FormData();
+                formData.append('image', currentFile);
+                if (lastRRValue) {
+                    formData.append('respiratory_rate_bpm', lastRRValue);
+                }
+                
+                try {
+                    const response = await fetch(`${API_BASE}${endpoint}`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    let data;
+                    try {
+                        data = await response.json();
+                    } catch (e) {
+                        throw new Error("Failed to parse JSON response from API.");
+                    }
+                    
+                    if (!response.ok) {
+                        throw new Error(data.error || 'Server returned an error');
+                    }
+                    
+                    imageData = data;
+                    displayResults(imageData, videoData, isDebug);
+                    
+                } catch (err) {
+                    showWarning(`Image Analysis Error: ${err.message}`);
+                }
+            } else if (videoData) {
+                // Video only analyzed without image
+                displayVideoOnlyResults(videoData);
+            }
+
+            analyzeBtn.disabled = false;
+            analyzeBtn.textContent = 'Analyze Inputs';
+        });
+
+        function showWarning(msg) {
+            errorBox.textContent = msg;
+            errorBox.style.display = 'block';
+        }
+
+        function displayResults(data, videoData, isDebug) {
+            document.getElementById('mainResults').style.display = 'grid';
+            
+            if (isDebug && data.images) {
+                document.getElementById('annotatedImage').src = 'data:image/png;base64,' + data.images.annotated_result;
+            } else if (data.annotated_image) {
+                document.getElementById('annotatedImage').src = 'data:image/png;base64,' + data.annotated_image;
+            }
+            
+            document.getElementById('resFaceC').textContent = `${data.face_neck_temp_c} °C`;
+            document.getElementById('resForeheadC').textContent = data.forehead_temp_c ? `${data.forehead_temp_c} °C` : 'N/A';
+            
+            let canthusStr = data.inner_canthus_temp_c ? `${data.inner_canthus_temp_c} °C` : 'N/A';
+            if (data.occlusion_detected) canthusStr += ' (Occluded)';
+            document.getElementById('resCanthusC').textContent = canthusStr;
+            
+            const feverCard = document.getElementById('feverCard');
+            if (data.fever_detected) {
+                document.getElementById('resFever').textContent = 'DETECTED';
+                document.getElementById('resFever').style.color = 'var(--danger-color)';
+                feverCard.classList.add('danger');
+                feverCard.classList.remove('success');
+            } else {
+                document.getElementById('resFever').textContent = 'Normal';
+                document.getElementById('resFever').style.color = 'var(--success-color)';
+                feverCard.classList.add('success');
+                feverCard.classList.remove('danger');
+            }
+
+            // Respiratory Rate & Pulse Rate UI
+            const rrElem = document.getElementById('resRR');
+            const rrNote = document.getElementById('resRRNote');
+            const rrBadge = document.getElementById('resRRBadge');
+            const pulseElem = document.getElementById('resPulse');
+            const pulseNote = document.getElementById('resPulseNote');
+            const pulseBadge = document.getElementById('resPulseBadge');
+            
+            if (videoData) {
+                if (videoData.is_synthetic) {
+                    if (rrBadge) { rrBadge.textContent = 'Synthetic Test'; rrBadge.className = 'badge badge-exp'; }
+                    if (pulseBadge) { pulseBadge.textContent = 'Synthetic Test'; pulseBadge.className = 'badge badge-exp'; }
+                } else {
+                    if (rrBadge) { rrBadge.textContent = 'Unvalidated'; rrBadge.className = 'badge badge-rule'; }
+                    if (pulseBadge) { pulseBadge.textContent = 'Experimental'; pulseBadge.className = 'badge badge-exp'; }
+                }
+
+                if (videoData.respiratory_rate_bpm) {
+                    rrElem.textContent = `${videoData.respiratory_rate_bpm} bpm`;
+                    rrNote.textContent = `Time-series (${videoData.total_breaths} breaths over ${videoData.duration_seconds}s) — real-world accuracy unknown`;
+                } else {
+                    rrElem.textContent = `-- bpm`;
+                    rrNote.textContent = videoData.rr_error || `Insufficient signal duration or cycle count`;
+                }
+
+                if (videoData.pulse_rate_bpm) {
+                    pulseElem.textContent = `${videoData.pulse_rate_bpm} bpm`;
+                    pulseNote.textContent = `Experimental — unvalidated against ground truth`;
+                } else {
+                    pulseElem.textContent = `-- bpm`;
+                    pulseNote.textContent = `Experimental — unvalidated against ground truth`;
+                }
+            } else {
+                rrElem.textContent = `-- bpm`;
+                rrNote.textContent = `Real-world accuracy unknown — not validated against ground truth.`;
+                pulseElem.textContent = `-- bpm`;
+                pulseNote.textContent = `Experimental — unvalidated against ground truth.`;
+            }
+
+            // Status Flags UI
+            if (data.status_flags) {
+                document.getElementById('resStatusText').textContent = data.status_flags.overall_status;
+                document.getElementById('resActionRec').textContent = data.status_flags.action_recommendation;
+            }
+            
+            // Warnings handling
+            let warnings = [];
+            if (data.calibration_note) {
+                warnings.push(`<strong>Calibration Notice:</strong> ${data.calibration_note}`);
+            }
+            if (videoData && videoData.rr_error) {
+                warnings.push(`<strong>Video Analysis Warning:</strong> ${videoData.rr_error}`);
+            }
+            if (data.physiologically_inconsistent) {
+                warnings.push("Physiologically Inconsistent (Inner canthus colder than face/forehead by >1°C).");
+            }
+            if (data.occlusion_detected) {
+                warnings.push("Eyewear occlusion detected in Inner Canthus ROI.");
+            }
+            if (data.low_confidence) {
+                warnings.push(`Inner Canthus used fallback mode (${data.canthus_stage}).`);
+            }
+            
+            if (warnings.length > 0) {
+                errorBox.innerHTML = '<ul>' + warnings.map(w => `<li>${w}</li>`).join('') + '</ul>';
+                errorBox.style.display = 'block';
+                errorBox.style.borderColor = 'orange';
+                errorBox.style.color = 'orange';
+                errorBox.style.backgroundColor = 'rgba(255, 165, 0, 0.08)';
+            }
+            
+            // Debug Panel
+            const dbgPanel = document.getElementById('debugPanel');
+            if (isDebug && data.images) {
+                dbgPanel.style.display = 'block';
+                
+                const tbody = document.getElementById('debugTableBody');
+                tbody.innerHTML = `
+                    <tr>
+                        <td>Face/Neck</td>
+                        <td>${data.face_neck_skin_temp_c || 'N/A'}</td>
+                        <td>${data.face_neck_temp_c}</td>
+                        <td>${data.face_mask_pixels}</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>Forehead</td>
+                        <td>${data.forehead_skin_temp_c || 'N/A'}</td>
+                        <td>${data.forehead_temp_c || 'N/A'}</td>
+                        <td>${data.forehead_mask_pixels}</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>Inner Canthus</td>
+                        <td>${data.inner_canthus_skin_temp_c || 'N/A'}</td>
+                        <td>${data.inner_canthus_temp_c || 'N/A'}</td>
+                        <td>${data.inner_mask_pixels}</td>
+                        <td>${data.canthus_stage}${data.occlusion_detected ? ', occlusion' : ''}${data.physiologically_inconsistent ? ', phys_warn' : ''}</td>
+                    </tr>
+                `;
+                
+                document.getElementById('dbgOriginal').src = 'data:image/png;base64,' + data.images.original_thermal;
+                document.getElementById('dbgInitial').src = 'data:image/png;base64,' + data.images.initial_mask;
+                document.getElementById('dbgRefined').src = 'data:image/png;base64,' + data.images.refined_mask;
+                document.getElementById('dbgFaceNeck').src = 'data:image/png;base64,' + data.images.face_neck_mask;
+                document.getElementById('dbgWhiteBg').src = 'data:image/png;base64,' + data.images.face_neck_white_bg;
+                document.getElementById('dbgForehead').src = 'data:image/png;base64,' + data.images.forehead_mask;
+                document.getElementById('dbgCanthus').src = 'data:image/png;base64,' + data.images.inner_canthus_mask;
+                
+            } else {
+                dbgPanel.style.display = 'none';
+            }
+        }
+
+        function displayVideoOnlyResults(videoData) {
+            document.getElementById('mainResults').style.display = 'grid';
+            
+            const rrElem = document.getElementById('resRR');
+            const rrNote = document.getElementById('resRRNote');
+            const rrBadge = document.getElementById('resRRBadge');
+            const pulseElem = document.getElementById('resPulse');
+            const pulseNote = document.getElementById('resPulseNote');
+            const pulseBadge = document.getElementById('resPulseBadge');
+
+            if (videoData.is_synthetic) {
+                if (rrBadge) { rrBadge.textContent = 'Synthetic Test'; rrBadge.className = 'badge badge-exp'; }
+                if (pulseBadge) { pulseBadge.textContent = 'Synthetic Test'; pulseBadge.className = 'badge badge-exp'; }
+            } else {
+                if (rrBadge) { rrBadge.textContent = 'Unvalidated'; rrBadge.className = 'badge badge-rule'; }
+                if (pulseBadge) { pulseBadge.textContent = 'Experimental'; pulseBadge.className = 'badge badge-exp'; }
+            }
+
+            if (videoData.respiratory_rate_bpm) {
+                rrElem.textContent = `${videoData.respiratory_rate_bpm} bpm`;
+                rrNote.textContent = `Detected ${videoData.total_breaths} breaths over ${videoData.duration_seconds}s (real-world accuracy unknown)`;
+            } else {
+                rrElem.textContent = `-- bpm`;
+                rrNote.textContent = videoData.rr_error || `Insufficient signal duration or cycle count`;
+                if (videoData.rr_error) {
+                    showWarning(`Video Analysis: ${videoData.rr_error}`);
+                }
+            }
+            
+            if (videoData.pulse_rate_bpm) {
+                pulseElem.textContent = `${videoData.pulse_rate_bpm} bpm`;
+                pulseNote.textContent = `Experimental — unvalidated against ground truth`;
+            } else {
+                pulseElem.textContent = `-- bpm`;
+                pulseNote.textContent = `Experimental — unvalidated against ground truth`;
+            }
+
+            // Populate Temperature and Fever cards from video frame analysis
+            if (videoData.annotated_image) {
+                document.getElementById('annotatedImage').src = 'data:image/png;base64,' + videoData.annotated_image;
+            }
+            
+            document.getElementById('resFaceC').textContent = videoData.face_neck_temp_c ? `${videoData.face_neck_temp_c} °C` : '-- °C';
+            document.getElementById('resForeheadC').textContent = videoData.forehead_temp_c ? `${videoData.forehead_temp_c} °C` : 'N/A';
+            
+            let canthusStr = videoData.inner_canthus_temp_c ? `${videoData.inner_canthus_temp_c} °C` : 'N/A';
+            document.getElementById('resCanthusC').textContent = canthusStr;
+            
+            const feverCard = document.getElementById('feverCard');
+            if (videoData.forehead_temp_c !== undefined && videoData.forehead_temp_c !== null) {
+                if (videoData.fever_detected) {
+                    document.getElementById('resFever').textContent = 'DETECTED';
+                    document.getElementById('resFever').style.color = 'var(--danger-color)';
+                    feverCard.classList.add('danger');
+                    feverCard.classList.remove('success');
+                } else {
+                    document.getElementById('resFever').textContent = 'Normal';
+                    document.getElementById('resFever').style.color = 'var(--success-color)';
+                    feverCard.classList.add('success');
+                    feverCard.classList.remove('danger');
+                }
+            } else {
+                document.getElementById('resFever').textContent = '--';
+            }
+
+            // Status flags from video-derived temperature + RR
+            if (videoData.status_flags) {
+                document.getElementById('resStatusText').textContent = videoData.status_flags.overall_status;
+                document.getElementById('resActionRec').textContent = videoData.status_flags.action_recommendation;
+            } else {
+                const rrStr = videoData.respiratory_rate_bpm ? `${videoData.respiratory_rate_bpm} bpm` : 'Insufficient duration';
+                const pulseStr = videoData.pulse_rate_bpm ? `${videoData.pulse_rate_bpm} bpm (experimental)` : 'Insufficient duration';
+                document.getElementById('resStatusText').textContent = `Respiration: ${rrStr} | Pulse: ${pulseStr}`;
+                document.getElementById('resActionRec').textContent = `Thermal video processed (temperature calibrated via UCI dataset, RR/pulse unvalidated on ground truth).`;
+            }
+            
+            // Warnings
+            if (videoData.temp_video_details && videoData.temp_video_details.note) {
+                let warnings = [`<strong>Video Temperature:</strong> ${videoData.temp_video_details.note} (Forehead temp spread across frames: ±${videoData.temp_video_details.temp_spread_c || 0.0}°C)`];
+                if (videoData.rr_error) {
+                    warnings.push(`<strong>Video Respiration Warning:</strong> ${videoData.rr_error}`);
+                }
+                errorBox.innerHTML = '<ul>' + warnings.map(w => `<li>${w}</li>`).join('') + '</ul>';
+                errorBox.style.display = 'block';
+                errorBox.style.borderColor = 'orange';
+                errorBox.style.color = 'orange';
+                errorBox.style.backgroundColor = 'rgba(255, 165, 0, 0.08)';
+            }
+        }
+    </script>
+</body>
+</html>
