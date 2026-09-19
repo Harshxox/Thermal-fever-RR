@@ -1,9 +1,10 @@
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
-from thermal_analysis import analyze_single_image
+from thermal_analysis import analyze_single_image, analyze_video_temperature
 from respiratory_rate import estimate_respiratory_rate
-from pulse_rate import estimate_pulse_rate
 from status_flagger import evaluate_vitals_status
+from rr_model import (DATASET_DIR, list_dataset_videos, features_from_rr_result,
+                      predict_ml, load_metrics)
 import os
 import uuid
 
@@ -43,7 +44,7 @@ def analyze_debug():
 
 @app.route('/api/analyze/video', methods=['POST'])
 def analyze_video():
-    """Analyze a thermal video for respiratory rate and experimental pulse rate estimation."""
+    """Analyze a thermal video for fever, respiratory rate (signal + ML)."""
     try:
         if 'video' not in request.files:
             return jsonify({"error": "No video file provided in request"}), 400
@@ -60,68 +61,108 @@ def analyze_video():
             
         temp_filename = f"{uuid.uuid4().hex}.{ext}"
         temp_path = os.path.join(UPLOAD_FOLDER, temp_filename)
-        
         file.save(temp_path)
         
         debug_flag = request.args.get('debug', 'false').lower() == 'true'
-        
-        # 1. Respiratory Rate
-        rr_result = estimate_respiratory_rate(temp_path, debug=debug_flag)
-        
-        # 2. Experimental Pulse Rate
-        pulse_result = estimate_pulse_rate(temp_path, debug=debug_flag)
-        
-        # 3. Video Temperature & Fever Analysis (reusing validated thermal_analysis pipeline)
-        from thermal_analysis import analyze_video_temperature
-        temp_result = analyze_video_temperature(temp_path, num_samples=5, debug=debug_flag)
-        
-        if os.path.exists(temp_path):
-            os.remove(temp_path)
-            
-        # Check if video is a procedural synthetic test video or a real user video
-        is_synthetic = "sample_thermal_video" in file.filename.lower() or "_smoke_" in file.filename.lower()
-        
-        # Evaluate status flags combining video-extracted temperature + respiratory rate
-        computed_temp = temp_result.get("forehead_temp_c") or temp_result.get("face_neck_temp_c")
-        computed_rr = rr_result.get("respiratory_rate_bpm")
-        status_flags = evaluate_vitals_status(computed_temp, computed_rr)
-        
-        # Combine video vitals response — identical temperature field names as image endpoint
-        response_data = {
-            "is_synthetic": is_synthetic,
-            "filename": file.filename,
-            # Temperature fields (same contract as /api/analyze)
-            "face_neck_skin_temp_c": temp_result.get("face_neck_skin_temp_c"),
-            "forehead_skin_temp_c": temp_result.get("forehead_skin_temp_c"),
-            "inner_canthus_skin_temp_c": temp_result.get("inner_canthus_skin_temp_c"),
-            "face_neck_temp_c": temp_result.get("face_neck_temp_c"),
-            "face_neck_temp_f": temp_result.get("face_neck_temp_f"),
-            "forehead_temp_c": temp_result.get("forehead_temp_c"),
-            "forehead_temp_f": temp_result.get("forehead_temp_f"),
-            "inner_canthus_temp_c": temp_result.get("inner_canthus_temp_c"),
-            "inner_canthus_temp_f": temp_result.get("inner_canthus_temp_f"),
-            "fever_detected": temp_result.get("fever_detected", False),
-            "fever_threshold_c": temp_result.get("fever_threshold_c", 37.5),
-            "temp_video_details": temp_result,
-            "annotated_image": temp_result.get("annotated_image"),
-            "status_flags": status_flags,
-            # Respiration fields
-            "respiratory_rate": rr_result,
-            "respiratory_rate_bpm": rr_result.get("respiratory_rate_bpm"),
-            "total_breaths": rr_result.get("total_breaths"),
-            "duration_seconds": rr_result.get("duration_seconds"),
-            "roi_method": rr_result.get("roi_method"),
-            "confidence": rr_result.get("confidence"),
-            "rr_error": rr_result.get("error"),
-            # Pulse fields
-            "pulse_rate": pulse_result,
-            "pulse_rate_bpm": pulse_result.get("pulse_rate_bpm"),
-            "pulse_status_label": pulse_result.get("status_label", "Experimental — Unvalidated")
-        }
-        
+        try:
+            response_data = analyze_video_file(temp_path, file.filename, debug_flag)
+        finally:
+            if os.path.exists(temp_path):
+                os.remove(temp_path)
         return jsonify(response_data), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+
+@app.route('/api/dataset/videos', methods=['GET'])
+def dataset_videos():
+    """List the bundled 'Thermal Videos' dataset (with hand-counted labels where known)."""
+    return jsonify(list_dataset_videos()), 200
+
+@app.route('/api/dataset/analyze/<name>', methods=['POST', 'GET'])
+def analyze_dataset_video(name):
+    """Run the full fever + respiratory pipeline on one of the bundled dataset videos."""
+    known = {v["filename"]: v for v in list_dataset_videos()}
+    if name not in known:  # whitelist lookup also blocks path traversal
+        return jsonify({"error": f"Unknown dataset video: {name}"}), 404
+    try:
+        debug_flag = request.args.get('debug', 'false').lower() == 'true'
+        data = analyze_video_file(os.path.join(DATASET_DIR, name), name, debug_flag)
+        data["dataset_label_bpm"] = known[name]["label_bpm"]
+        metrics = load_metrics() or {}
+        data["dataset_oof_prediction"] = (metrics.get("oof_predictions") or {}).get(name)
+        return jsonify(data), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/model/metrics', methods=['GET'])
+def model_metrics():
+    """Training/evaluation metrics of the respiratory-rate ML models (from rr_model.py train)."""
+    metrics = load_metrics()
+    if metrics is None:
+        return jsonify({"error": "Models not trained yet. Run: python rr_model.py train"}), 404
+    return jsonify({k: v for k, v in metrics.items() if k != "oof_predictions"}), 200
+
+def analyze_video_file(video_path, filename, debug_flag=False):
+    """Shared video pipeline: respiratory rate (signal + ML) and video temperature/fever."""
+    # 1. Respiratory rate (signal processing). Always ask for the signal: the ML features and the
+    #    dashboard waveform are derived from it.
+    rr_result = estimate_respiratory_rate(video_path, debug=True)
+    ml_feats, rr_signal = features_from_rr_result(rr_result)
+    if not debug_flag:
+        rr_result.pop("debug", None)
+
+    # 2. ML respiratory rate (models from V5.ipynb, see rr_model.py)
+    ml_preds = predict_ml(ml_feats)
+    ml_rr = {
+        "available": bool(ml_preds),
+        "predictions": ml_preds,
+        "ensemble_bpm": ml_preds.get("Ensemble"),
+        "features": ml_feats,
+    }
+
+    # 3. Video Temperature & Fever Analysis (reusing validated thermal_analysis pipeline)
+    temp_result = analyze_video_temperature(video_path, num_samples=5, debug=debug_flag)
+
+    # Synthetic test videos are labelled as such in the UI
+    is_synthetic = "sample_thermal_video" in filename.lower() or "_smoke_" in filename.lower()
+
+    # Headline respiratory rate: signal-processing estimate when it is valid, otherwise the ML ensemble
+    signal_rr = rr_result.get("respiratory_rate_bpm")
+    computed_rr = signal_rr if signal_rr is not None else ml_rr["ensemble_bpm"]
+    computed_temp = temp_result.get("forehead_temp_c") or temp_result.get("face_neck_temp_c")
+    status_flags = evaluate_vitals_status(computed_temp, computed_rr)
+
+    return {
+        "is_synthetic": is_synthetic,
+        "filename": filename,
+        # Temperature fields (same contract as /api/analyze)
+        "face_neck_skin_temp_c": temp_result.get("face_neck_skin_temp_c"),
+        "forehead_skin_temp_c": temp_result.get("forehead_skin_temp_c"),
+        "inner_canthus_skin_temp_c": temp_result.get("inner_canthus_skin_temp_c"),
+        "face_neck_temp_c": temp_result.get("face_neck_temp_c"),
+        "face_neck_temp_f": temp_result.get("face_neck_temp_f"),
+        "forehead_temp_c": temp_result.get("forehead_temp_c"),
+        "forehead_temp_f": temp_result.get("forehead_temp_f"),
+        "inner_canthus_temp_c": temp_result.get("inner_canthus_temp_c"),
+        "inner_canthus_temp_f": temp_result.get("inner_canthus_temp_f"),
+        "fever_detected": temp_result.get("fever_detected", False),
+        "fever_threshold_c": temp_result.get("fever_threshold_c", 37.5),
+        "temp_video_details": temp_result,
+        "annotated_image": temp_result.get("annotated_image"),
+        "status_flags": status_flags,
+        # Respiration fields
+        "respiratory_rate": rr_result,
+        "respiratory_rate_bpm": signal_rr,
+        "respiratory_rate_used_bpm": computed_rr,
+        "ml_respiratory_rate": ml_rr,
+        "rr_signal": rr_signal,
+        "total_breaths": rr_result.get("total_breaths"),
+        "duration_seconds": rr_result.get("duration_seconds"),
+        "roi_method": rr_result.get("roi_method"),
+        "confidence": rr_result.get("confidence"),
+        "rr_category": rr_result.get("rr_category"),
+        "rr_error": rr_result.get("error"),
+    }
 
 def handle_analyze(req, debug):
     try:

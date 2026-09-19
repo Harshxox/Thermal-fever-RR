@@ -1,0 +1,258 @@
+{
+ "1.0.mp4": {
+  "num_peaks": 5,
+  "peak_bpm": 14.265,
+  "interval_bpm": 15.9,
+  "spectral_bpm": 11.757,
+  "signal_std": 3.193,
+  "roi_detection_rate": 1.0
+ },
+ "1.1.mp4": {
+  "num_peaks": 6,
+  "peak_bpm": 21.911,
+  "interval_bpm": 22.7,
+  "spectral_bpm": 13.474,
+  "signal_std": 3.8828,
+  "roi_detection_rate": 1.0
+ },
+ "1.2.mp4": {
+  "num_peaks": 7,
+  "peak_bpm": 18.041,
+  "interval_bpm": 19.3,
+  "spectral_bpm": 18.464,
+  "signal_std": 1.9407,
+  "roi_detection_rate": 1.0
+ },
+ "1.3.mp4": {
+  "num_peaks": 3,
+  "peak_bpm": 8.691,
+  "interval_bpm": 9.4,
+  "spectral_bpm": 6.212,
+  "signal_std": 3.9563,
+  "roi_detection_rate": 1.0
+ },
+ "1.4.mp4": {
+  "num_peaks": 22,
+  "peak_bpm": 20.853,
+  "interval_bpm": 20.9,
+  "spectral_bpm": 24.795,
+  "signal_std": 2.6406,
+  "roi_detection_rate": 1.0
+ },
+ "1.5.mp4": {
+  "num_peaks": 4,
+  "peak_bpm": 11.527,
+  "interval_bpm": 14.9,
+  "spectral_bpm": 6.257,
+  "signal_std": 3.1503,
+  "roi_detection_rate": 1.0
+ },
+ "1.6.mp4": {
+  "num_peaks": 9,
+  "peak_bpm": 16.095,
+  "interval_bpm": 16.3,
+  "spectral_bpm": 17.596,
+  "signal_std": 2.1756,
+  "roi_detection_rate": 1.0
+ },
+ "1.7.mp4": {
+  "num_peaks": 3,
+  "peak_bpm": 14.308,
+  "interval_bpm": 13.0,
+  "spectral_bpm": 8.227,
+  "signal_std": 2.6542,
+  "roi_detection_rate": 1.0
+ },
+ "1.8.mp4": {
+  "num_peaks": 8,
+  "peak_bpm": 14.603,
+  "interval_bpm": 15.4,
+  "spectral_bpm": 9.676,
+  "signal_std": 2.2747,
+  "roi_detection_rate": 1.0
+ },
+ "1.9.mp4": {
+  "num_peaks": 15,
+  "peak_bpm": 21.593,
+  "interval_bpm": 22.1,
+  "spectral_bpm": 6.973,
+  "signal_std": 4.8504,
+  "roi_detection_rate": 1.0
+ },
+ "2.0.mp4": {
+  "num_peaks": 19,
+  "peak_bpm": 18.346,
+  "interval_bpm": 19.2,
+  "spectral_bpm": 20.794,
+  "signal_std": 2.7848,
+  "roi_detection_rate": 1.0
+ },
+ "2.1.mp4": {
+  "num_peaks": 21,
+  "peak_bpm": 19.013,
+  "interval_bpm": 19.0,
+  "spectral_bpm": 8.657,
+  "signal_std": 5.0339,
+  "roi_detection_rate": 1.0
+ },
+ "2.2.mp4": {
+  "num_peaks": 13,
+  "peak_bpm": 12.138,
+  "interval_bpm": 13.2,
+  "spectral_bpm": 9.489,
+  "signal_std": 12.1743,
+  "roi_detection_rate": 1.0
+ },
+ "2.3.mp4": {
+  "num_peaks": 9,
+  "peak_bpm": 16.413,
+  "interval_bpm": 18.1,
+  "spectral_bpm": 6.157,
+  "signal_std": 9.8124,
+  "roi_detection_rate": 1.0
+ },
+ "2.4.mp4": {
+  "num_peaks": 8,
+  "peak_bpm": 17.654,
+  "interval_bpm": 17.0,
+  "spectral_bpm": 24.289,
+  "signal_std": 4.7786,
+  "roi_detection_rate": 1.0
+ },
+ "2.5.mp4": {
+  "num_peaks": 7,
+  "peak_bpm": 17.341,
+  "interval_bpm": 16.4,
+  "spectral_bpm": 18.738,
+  "signal_std": 2.6492,
+  "roi_detection_rate": 1.0
+ },
+ "2.6.mp4": {
+  "num_peaks": 11,
+  "peak_bpm": 14.329,
+  "interval_bpm": 14.7,
+  "spectral_bpm": 14.753,
+  "signal_std": 4.3027,
+  "roi_detection_rate": 1.0
+ },
+ "2.7.mp4": {
+  "num_peaks": 12,
+  "peak_bpm": 15.986,
+  "interval_bpm": 15.8,
+  "spectral_bpm": 10.337,
+  "signal_std": 3.0586,
+  "roi_detection_rate": 1.0
+ },
+ "2.8.mp4": {
+  "num_peaks": 15,
+  "peak_bpm": 22.283,
+  "interval_bpm": 22.9,
+  "spectral_bpm": 20.953,
+  "signal_std": 2.6105,
+  "roi_detection_rate": 1.0
+ },
+ "2.9.mp4": {
+  "num_peaks": 11,
+  "peak_bpm": 16.349,
+  "interval_bpm": 17.9,
+  "spectral_bpm": 10.266,
+  "signal_std": 1.8502,
+  "roi_detection_rate": 1.0
+ },
+ "3.0.mp4": {
+  "num_peaks": 12,
+  "peak_bpm": 17.005,
+  "interval_bpm": 17.0,
+  "spectral_bpm": 17.168,
+  "signal_std": 1.3061,
+  "roi_detection_rate": 1.0
+ },
+ "3.1.mp4": {
+  "num_peaks": 10,
+  "peak_bpm": 17.477,
+  "interval_bpm": 18.0,
+  "spectral_bpm": 19.939,
+  "signal_std": 1.8044,
+  "roi_detection_rate": 1.0
+ },
+ "3.2.mp4": {
+  "num_peaks": 13,
+  "peak_bpm": 21.387,
+  "interval_bpm": 20.8,
+  "spectral_bpm": 12.753,
+  "signal_std": 2.4116,
+  "roi_detection_rate": 1.0
+ },
+ "3.3.mp4": {
+  "num_peaks": 12,
+  "peak_bpm": 17.765,
+  "interval_bpm": 18.5,
+  "spectral_bpm": 16.329,
+  "signal_std": 3.5504,
+  "roi_detection_rate": 1.0
+ },
+ "3.4.mp4": {
+  "num_peaks": 11,
+  "peak_bpm": 17.143,
+  "interval_bpm": 17.0,
+  "spectral_bpm": 11.997,
+  "signal_std": 3.7932,
+  "roi_detection_rate": 1.0
+ },
+ "3.5.mp4": {
+  "num_peaks": 16,
+  "peak_bpm": 22.509,
+  "interval_bpm": 23.1,
+  "spectral_bpm": 23.296,
+  "signal_std": 3.3833,
+  "roi_detection_rate": 1.0
+ },
+ "3.6.mp4": {
+  "num_peaks": 6,
+  "peak_bpm": 12.663,
+  "interval_bpm": 15.6,
+  "spectral_bpm": 11.947,
+  "signal_std": 2.2817,
+  "roi_detection_rate": 1.0
+ },
+ "3.7.mp4": {
+  "num_peaks": 11,
+  "peak_bpm": 16.398,
+  "interval_bpm": 17.5,
+  "spectral_bpm": 10.856,
+  "signal_std": 2.1759,
+  "roi_detection_rate": 1.0
+ },
+ "3.8.mp4": {
+  "num_peaks": 6,
+  "peak_bpm": 16.253,
+  "interval_bpm": 15.0,
+  "spectral_bpm": 6.279,
+  "signal_std": 1.3485,
+  "roi_detection_rate": 1.0
+ },
+ "3.9.mp4": {
+  "num_peaks": 7,
+  "peak_bpm": 19.382,
+  "interval_bpm": 19.1,
+  "spectral_bpm": 12.328,
+  "signal_std": 2.1243,
+  "roi_detection_rate": 1.0
+ },
+ "4.0.mp4": {
+  "num_peaks": 6,
+  "peak_bpm": 14.224,
+  "interval_bpm": 16.4,
+  "spectral_bpm": 10.589,
+  "signal_std": 3.416,
+  "roi_detection_rate": 1.0
+ },
+ "4.1.mp4": {
+  "num_peaks": 10,
+  "peak_bpm": 14.399,
+  "interval_bpm": 16.0,
+  "spectral_bpm": 11.602,
+  "signal_std": 1.8717,
+  "roi_detection_rate": 1.0
+ }
+}

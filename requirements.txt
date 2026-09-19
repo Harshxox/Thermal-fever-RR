@@ -1,0 +1,11 @@
+flask
+flask-cors
+opencv-python==4.11.0.86
+numpy<2
+scipy
+scikit-learn
+pandas
+joblib
+xgboost
+mediapipe==0.10.14
+pytest

@@ -278,7 +278,7 @@
     <div class="container">
         <header>
             <h1>Thermal Vital Sign Analyzer</h1>
-            <p>Non-contact temperature, respiratory & experimental pulse monitoring</p>
+            <p>Non-contact fever detection, respiratory rate (signal + ML) monitoring</p>
         </header>
 
         <div id="errorBox" class="error-message"></div>
@@ -292,12 +292,20 @@
                 </div>
                 
                 <div class="upload-area" id="uploadVideoArea" style="flex: 1; border-color: #555;">
-                    <p>🎥 Drag & Drop thermal <strong>VIDEO</strong> (for RR & Pulse) or <strong>click to browse</strong></p>
+                    <p>🎥 Drag & Drop thermal <strong>VIDEO</strong> (for fever & RR) or <strong>click to browse</strong></p>
                     <input type="file" id="videoInput" accept="video/mp4, video/avi, video/mov, video/webm">
                     <p id="videoName" style="color: #81c784; font-weight: bold; margin-top: 5px;"></p>
                 </div>
             </div>
             
+            <div style="display: flex; gap: 10px; align-items: center; margin-top: 15px; flex-wrap: wrap;">
+                <label for="datasetSelect">&#128193; Or analyze a video from the <strong>Thermal Videos</strong> dataset:</label>
+                <select id="datasetSelect" style="background:#2a2a2a;color:var(--text-color);border:1px solid var(--border-color);border-radius:4px;padding:8px;min-width:230px;">
+                    <option value="">Loading dataset...</option>
+                </select>
+                <button id="datasetBtn" disabled>Analyze Dataset Video</button>
+            </div>
+
             <div class="controls">
                 <div>
                     <input type="checkbox" id="debugToggle">
@@ -345,11 +353,6 @@
                         <p id="resRR">-- bpm</p>
                         <div id="resRRNote" class="subtext">Real-world accuracy unknown — not validated against ground truth.</div>
                     </div>
-                    <div class="card">
-                        <h3>Pulse Rate <span id="resPulseBadge" class="badge badge-exp">Experimental</span></h3>
-                        <p id="resPulse">-- bpm</p>
-                        <div id="resPulseNote" class="subtext">Experimental — unvalidated against ground truth.</div>
-                    </div>
                 </div>
 
                 <div class="card status-panel">
@@ -369,6 +372,27 @@
                     <h3>Scope Boundaries <span class="badge badge-not-impl">Not Implemented</span></h3>
                     <p style="font-size: 0.9em; font-weight: normal; margin-bottom: 5px;">SpO₂ (Blood Oxygen): <span style="color: #777;">Not Implemented — impossible via thermal imaging (physics limitation)</span></p>
                     <p style="font-size: 0.9em; font-weight: normal;">ML Disease Prediction: <span style="color: #777;">Out of Scope — replaced by rule-based threshold flags</span></p>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="respPanel" class="panel" style="display: none;">
+            <h3 style="margin-top:0;">Respiratory Rate &mdash; Breathing Signal &amp; ML Models <span class="badge badge-exp">Small dataset (32 videos)</span></h3>
+            <div id="respSource" class="subtext" style="margin-bottom:10px;"></div>
+            <canvas id="rrChart" width="1100" height="260" style="width:100%;background:#151515;border:1px solid var(--border-color);border-radius:6px;"></canvas>
+            <div class="subtext" style="margin:6px 0 15px;">Bandpass-filtered (0.1&ndash;0.5 Hz) nasal-region intensity. Green dots = detected breaths.</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+                <div>
+                    <h3>Predicted breaths per minute</h3>
+                    <table><thead><tr><th>Method</th><th>BPM</th><th>&Delta; vs reference</th></tr></thead>
+                    <tbody id="predTableBody"></tbody></table>
+                </div>
+                <div>
+                    <h3>Model accuracy (5-fold CV on dataset)</h3>
+                    <table><thead><tr><th>Model</th><th>MAE</th><th>RMSE</th><th>R&sup2;</th></tr></thead>
+                    <tbody id="metricsTableBody"><tr><td colspan="4">Loading...</td></tr></tbody></table>
+                    <div id="metricsNote" class="subtext" style="margin-top:6px;"></div>
                 </div>
             </div>
         </div>
@@ -547,6 +571,7 @@
             analyzeBtn.disabled = true;
             document.getElementById('mainResults').style.display = 'none';
             document.getElementById('debugPanel').style.display = 'none';
+            document.getElementById('respPanel').style.display = 'none';
             errorBox.style.display = 'none';
         });
         
@@ -669,21 +694,16 @@
                 feverCard.classList.remove('danger');
             }
 
-            // Respiratory Rate & Pulse Rate UI
+            // Respiratory Rate UI
             const rrElem = document.getElementById('resRR');
             const rrNote = document.getElementById('resRRNote');
             const rrBadge = document.getElementById('resRRBadge');
-            const pulseElem = document.getElementById('resPulse');
-            const pulseNote = document.getElementById('resPulseNote');
-            const pulseBadge = document.getElementById('resPulseBadge');
             
             if (videoData) {
                 if (videoData.is_synthetic) {
                     if (rrBadge) { rrBadge.textContent = 'Synthetic Test'; rrBadge.className = 'badge badge-exp'; }
-                    if (pulseBadge) { pulseBadge.textContent = 'Synthetic Test'; pulseBadge.className = 'badge badge-exp'; }
                 } else {
                     if (rrBadge) { rrBadge.textContent = 'Unvalidated'; rrBadge.className = 'badge badge-rule'; }
-                    if (pulseBadge) { pulseBadge.textContent = 'Experimental'; pulseBadge.className = 'badge badge-exp'; }
                 }
 
                 if (videoData.respiratory_rate_bpm) {
@@ -693,20 +713,12 @@
                     rrElem.textContent = `-- bpm`;
                     rrNote.textContent = videoData.rr_error || `Insufficient signal duration or cycle count`;
                 }
-
-                if (videoData.pulse_rate_bpm) {
-                    pulseElem.textContent = `${videoData.pulse_rate_bpm} bpm`;
-                    pulseNote.textContent = `Experimental — unvalidated against ground truth`;
-                } else {
-                    pulseElem.textContent = `-- bpm`;
-                    pulseNote.textContent = `Experimental — unvalidated against ground truth`;
-                }
             } else {
                 rrElem.textContent = `-- bpm`;
                 rrNote.textContent = `Real-world accuracy unknown — not validated against ground truth.`;
-                pulseElem.textContent = `-- bpm`;
-                pulseNote.textContent = `Experimental — unvalidated against ground truth.`;
             }
+
+            if (videoData) renderRespiratory(videoData);
 
             // Status Flags UI
             if (data.status_flags) {
@@ -789,16 +801,11 @@
             const rrElem = document.getElementById('resRR');
             const rrNote = document.getElementById('resRRNote');
             const rrBadge = document.getElementById('resRRBadge');
-            const pulseElem = document.getElementById('resPulse');
-            const pulseNote = document.getElementById('resPulseNote');
-            const pulseBadge = document.getElementById('resPulseBadge');
 
             if (videoData.is_synthetic) {
                 if (rrBadge) { rrBadge.textContent = 'Synthetic Test'; rrBadge.className = 'badge badge-exp'; }
-                if (pulseBadge) { pulseBadge.textContent = 'Synthetic Test'; pulseBadge.className = 'badge badge-exp'; }
             } else {
                 if (rrBadge) { rrBadge.textContent = 'Unvalidated'; rrBadge.className = 'badge badge-rule'; }
-                if (pulseBadge) { pulseBadge.textContent = 'Experimental'; pulseBadge.className = 'badge badge-exp'; }
             }
 
             if (videoData.respiratory_rate_bpm) {
@@ -812,14 +819,6 @@
                 }
             }
             
-            if (videoData.pulse_rate_bpm) {
-                pulseElem.textContent = `${videoData.pulse_rate_bpm} bpm`;
-                pulseNote.textContent = `Experimental — unvalidated against ground truth`;
-            } else {
-                pulseElem.textContent = `-- bpm`;
-                pulseNote.textContent = `Experimental — unvalidated against ground truth`;
-            }
-
             // Populate Temperature and Fever cards from video frame analysis
             if (videoData.annotated_image) {
                 document.getElementById('annotatedImage').src = 'data:image/png;base64,' + videoData.annotated_image;
@@ -848,15 +847,16 @@
                 document.getElementById('resFever').textContent = '--';
             }
 
+            renderRespiratory(videoData);
+
             // Status flags from video-derived temperature + RR
             if (videoData.status_flags) {
                 document.getElementById('resStatusText').textContent = videoData.status_flags.overall_status;
                 document.getElementById('resActionRec').textContent = videoData.status_flags.action_recommendation;
             } else {
                 const rrStr = videoData.respiratory_rate_bpm ? `${videoData.respiratory_rate_bpm} bpm` : 'Insufficient duration';
-                const pulseStr = videoData.pulse_rate_bpm ? `${videoData.pulse_rate_bpm} bpm (experimental)` : 'Insufficient duration';
-                document.getElementById('resStatusText').textContent = `Respiration: ${rrStr} | Pulse: ${pulseStr}`;
-                document.getElementById('resActionRec').textContent = `Thermal video processed (temperature calibrated via UCI dataset, RR/pulse unvalidated on ground truth).`;
+                document.getElementById('resStatusText').textContent = `Respiration: ${rrStr}`;
+                document.getElementById('resActionRec').textContent = `Thermal video processed (temperature calibrated via UCI dataset, RR unvalidated on ground truth).`;
             }
             
             // Warnings
@@ -872,6 +872,135 @@
                 errorBox.style.backgroundColor = 'rgba(255, 165, 0, 0.08)';
             }
         }
+
+        // ---------- Dataset + ML respiratory panel ----------
+        const datasetSelect = document.getElementById('datasetSelect');
+        const datasetBtn = document.getElementById('datasetBtn');
+        let modelMetrics = null;
+
+        async function loadDataset() {
+            try {
+                const resp = await fetch(`${API_BASE}/api/dataset/videos`);
+                const vids = await resp.json();
+                datasetSelect.innerHTML = '<option value="">-- select a video --</option>' + vids.map(v =>
+                    `<option value="${v.filename}">${v.filename}${v.label_bpm != null ? ` (counted: ${v.label_bpm} bpm)` : ''}</option>`).join('');
+            } catch (e) {
+                datasetSelect.innerHTML = '<option value="">Dataset unavailable (is the API running?)</option>';
+            }
+            try {
+                const resp = await fetch(`${API_BASE}/api/model/metrics`);
+                if (resp.ok) { modelMetrics = await resp.json(); renderMetricsTable(); }
+                else document.getElementById('metricsTableBody').innerHTML = '<tr><td colspan="4">Models not trained (run: python rr_model.py train)</td></tr>';
+            } catch (e) {}
+        }
+
+        datasetSelect.addEventListener('change', () => { datasetBtn.disabled = !datasetSelect.value; });
+
+        datasetBtn.addEventListener('click', async () => {
+            const name = datasetSelect.value;
+            if (!name) return;
+            datasetBtn.disabled = true; analyzeBtn.disabled = true;
+            datasetBtn.textContent = 'Processing...';
+            errorBox.style.display = 'none';
+            try {
+                const resp = await fetch(`${API_BASE}/api/dataset/analyze/${encodeURIComponent(name)}`, { method: 'POST' });
+                const data = await resp.json();
+                if (!resp.ok) throw new Error(data.error || 'Dataset analysis failed');
+                videoNameDisplay.textContent = `Dataset video: ${name}`;
+                displayVideoOnlyResults(data);
+            } catch (err) {
+                showWarning(`Dataset Analysis Error: ${err.message}`);
+            }
+            datasetBtn.textContent = 'Analyze Dataset Video';
+            datasetBtn.disabled = !datasetSelect.value;
+            analyzeBtn.disabled = !(currentFile || currentVideoFile);
+        });
+
+        function renderMetricsTable() {
+            if (!modelMetrics) return;
+            const rows = Object.entries(modelMetrics.models).map(([n, m]) =>
+                `<tr><td>${n}</td><td>${m.cv5.MAE}</td><td>${m.cv5.RMSE}</td><td>${m.cv5.R2}</td></tr>`);
+            for (const [n, m] of Object.entries(modelMetrics.baselines || {})) {
+                rows.push(`<tr style="color:#999"><td>${n}</td><td>${m.MAE}</td><td>${m.RMSE}</td><td>${m.R2}</td></tr>`);
+            }
+            document.getElementById('metricsTableBody').innerHTML = rows.join('');
+            document.getElementById('metricsNote').textContent =
+                `Trained on ${modelMetrics.n_videos} labelled videos. Grey rows are non-ML baselines for comparison. Not clinically validated.`;
+        }
+
+        function drawRRChart(sig) {
+            const c = document.getElementById('rrChart');
+            const ctx = c.getContext('2d');
+            ctx.clearRect(0, 0, c.width, c.height);
+            if (!sig || !sig.filtered || !sig.filtered.length) {
+                ctx.fillStyle = '#888'; ctx.font = '16px sans-serif';
+                ctx.fillText('No breathing signal available', 20, 40);
+                return;
+            }
+            const pad = { l: 46, r: 14, t: 14, b: 30 };
+            const w = c.width - pad.l - pad.r, h = c.height - pad.t - pad.b;
+            const t = sig.time_s, y = sig.filtered;
+            const tMax = t[t.length - 1] || 1;
+            const yMin = Math.min(...y), yMax = Math.max(...y);
+            const yr = (yMax - yMin) || 1;
+            const X = v => pad.l + (v / tMax) * w;
+            const Y = v => pad.t + h - ((v - yMin) / yr) * h;
+            ctx.strokeStyle = '#333'; ctx.fillStyle = '#999'; ctx.font = '12px sans-serif'; ctx.lineWidth = 1;
+            const step = Math.max(1, Math.round(tMax / 10));
+            for (let s = 0; s <= tMax; s += step) {
+                ctx.beginPath(); ctx.moveTo(X(s), pad.t); ctx.lineTo(X(s), pad.t + h); ctx.stroke();
+                ctx.fillText(s + 's', X(s) - 8, c.height - 10);
+            }
+            ctx.beginPath(); ctx.moveTo(pad.l, Y(0)); ctx.lineTo(pad.l + w, Y(0)); ctx.stroke();
+            ctx.strokeStyle = '#bb86fc'; ctx.lineWidth = 2; ctx.beginPath();
+            y.forEach((v, i) => i ? ctx.lineTo(X(t[i]), Y(v)) : ctx.moveTo(X(t[i]), Y(v)));
+            ctx.stroke();
+            ctx.fillStyle = '#81c784';
+            (sig.peak_times_s || []).forEach((pt, i) => {
+                ctx.beginPath(); ctx.arc(X(pt), Y(sig.peak_values[i]), 5, 0, 2 * Math.PI); ctx.fill();
+            });
+        }
+
+        function renderRespiratory(v) {
+            const ml = v.ml_respiratory_rate || {};
+            const used = v.respiratory_rate_used_bpm;
+            const signal = v.respiratory_rate_bpm;
+            const label = v.dataset_label_bpm;
+            const rrElem = document.getElementById('resRR');
+            const rrNote = document.getElementById('resRRNote');
+
+            if (used != null) {
+                rrElem.textContent = `${used} bpm`;
+                const src = signal != null ? 'signal peaks' : 'ML ensemble (signal peaks insufficient)';
+                const mlStr = ml.ensemble_bpm != null ? ` | ML ensemble: ${ml.ensemble_bpm} bpm` : '';
+                rrNote.textContent = `${v.total_breaths ?? '?'} breaths over ${v.duration_seconds}s - from ${src}${mlStr}`;
+            }
+
+            document.getElementById('respPanel').style.display = 'block';
+            document.getElementById('respSource').textContent =
+                `ROI tracking: ${v.roi_method || 'n/a'} | confidence: ${v.confidence || 'n/a'} | ${v.filename}` +
+                (label != null ? ` | hand-counted reference: ${label} bpm` : '');
+            drawRRChart(v.rr_signal);
+
+            const rows = [];
+            const delta = x => (label != null && x != null) ? (x - label >= 0 ? '+' : '') + (x - label).toFixed(1) : '-';
+            if (label != null) rows.push(`<tr><td><strong>Hand-counted reference</strong></td><td>${label}</td><td>-</td></tr>`);
+            rows.push(`<tr><td>Signal peaks (filter + peak detection)</td><td>${signal ?? '--'}</td><td>${delta(signal)}</td></tr>`);
+            const preds = ml.predictions || {};
+            const oof = v.dataset_oof_prediction || {};
+            if (ml.available) {
+                for (const [n, p] of Object.entries(preds)) {
+                    const heldOut = (label != null && oof[n] != null);
+                    const shown = heldOut ? oof[n] : p;
+                    rows.push(`<tr><td>ML - ${n}${heldOut ? ' <span class="subtext">(held-out CV pred.)</span>' : ''}</td><td>${shown}</td><td>${delta(shown)}</td></tr>`);
+                }
+            } else {
+                rows.push('<tr><td colspan="3">ML models not trained (run: python rr_model.py train)</td></tr>');
+            }
+            document.getElementById('predTableBody').innerHTML = rows.join('');
+        }
+
+        loadDataset();
     </script>
 </body>
 </html>

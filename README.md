@@ -45,6 +45,24 @@ curl -X POST -F "image=@path_to_image.png" http://127.0.0.1:5051/api/analyze
 curl -X POST -F "image=@path_to_image.png" http://127.0.0.1:5051/api/analyze/debug
 ```
 
+
+## Respiratory rate: signal + ML (ported from V5.ipynb)
+
+The dashboard analyses a thermal **video** for fever *and* breathing in one pass:
+
+* Fever: 5 evenly spaced frames go through the calibrated face/forehead/canthus pipeline.
+* Breathing: MediaPipe nasal ROI -> intensity signal -> bandpass (0.1-0.5 Hz) -> peak detection (`respiratory_rate.py`).
+* ML: `rr_model.py` trains Random Forest / Gradient Boosting / XGBoost / Voting-ensemble models on the `Thermal Videos/` dataset and the dashboard shows their predictions next to the signal estimate.
+
+```bash
+python rr_model.py train   # extracts features (cached in models/), trains, writes models/*.pkl + metrics.json
+python app.py              # then open http://127.0.0.1:5051
+```
+
+Dashboard: upload a video, or pick one from the **Thermal Videos dataset** dropdown. Extra endpoints: `GET /api/dataset/videos`, `POST /api/dataset/analyze/<name>`, `GET /api/model/metrics`.
+
+**Honest accuracy notes:** the notebook lists 49 hand-counted labels but only 32 videos are present, so the first 32 labels are assumed to match videos 1.0-4.1. On those 32 videos (5-fold CV) the ML models do *not* beat a predict-the-mean baseline (MAE ~1.8-2.1 vs 1.54 bpm; negative R2), and the notebook's 91% figure is not reproduced. The notebook's `mean_intensity`/`std_intensity` features are constants (signal is z-scored first), so `rr_model.py` uses different features. The headline RR on the dashboard is therefore the signal-peak estimate.
+
 ## Known Limitations
 
 1. **Temperature Calibration:** Absolute temperature accuracy depends on whether the source images are raw radiometric data or only colorized/visual thermal exports. Grayscale intensity from a colorized palette image is not a reliable temperature proxy without device-specific calibration metadata.
@@ -56,7 +74,7 @@ curl -X POST -F "image=@path_to_image.png" http://127.0.0.1:5051/api/analyze/deb
 
 1. **Install dependencies:**
 ```bash
-pip install flask flask-cors opencv-python "numpy<2" pytest
+pip install -r requirements.txt
 ```
 
 2. **Start the API:**
