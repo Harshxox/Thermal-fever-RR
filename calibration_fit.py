@@ -119,6 +119,8 @@ print(f"\nCorrelation between {fh_col} and {target_col}: {corr:.4f}")
 # Fit linear regression: forehead_temp -> oral_temp
 X_fit = df[[fh_col]].values
 y_fit = df[target_col].values
+oral_mean = y_fit.mean()
+source_unit = "°F" if oral_mean > 90 else "°C"
 
 lr = LinearRegression()
 lr.fit(X_fit, y_fit)
@@ -130,12 +132,12 @@ r2_lr = r2_score(y_fit, y_pred_lr)
 print(f"\n--- Linear Regression Results ---")
 print(f"  Slope:     {lr.coef_[0]:.6f}")
 print(f"  Intercept: {lr.intercept_:.6f}")
-print(f"  MAE:       {mae_lr:.4f}°F")
+print(f"  Training MAE: {mae_lr:.4f} {source_unit}")
 print(f"  R²:        {r2_lr:.4f}")
 
 # Cross-validation
 cv_scores = cross_val_score(LinearRegression(), X_fit, y_fit, cv=5, scoring='neg_mean_absolute_error')
-print(f"  5-fold CV MAE: {-cv_scores.mean():.4f} ± {cv_scores.std():.4f}°F")
+print(f"  5-fold CV MAE: {-cv_scores.mean():.4f} ± {cv_scores.std():.4f} {source_unit}")
 
 # Also try with multiple facial temperature columns for a better fit
 if len(temp_cols) > 1:
@@ -149,9 +151,9 @@ if len(temp_cols) > 1:
         r2_multi = r2_score(y_fit, y_pred_multi)
         cv_multi = cross_val_score(LinearRegression(), X_multi, y_fit, cv=5, scoring='neg_mean_absolute_error')
         print(f"\n--- Multi-feature Linear Regression ({len(available_temp_cols)} features) ---")
-        print(f"  MAE:       {mae_multi:.4f}°F")
+        print(f"  Training MAE: {mae_multi:.4f} {source_unit}")
         print(f"  R²:        {r2_multi:.4f}")
-        print(f"  5-fold CV MAE: {-cv_multi.mean():.4f} ± {cv_multi.std():.4f}°F")
+        print(f"  5-fold CV MAE: {-cv_multi.mean():.4f} ± {cv_multi.std():.4f} {source_unit}")
 
 # ── Step 4: Determine if dataset temps are °F or °C ─────────────────────────
 
@@ -159,7 +161,6 @@ print("\n" + "=" * 70)
 print("STEP 4: Determining temperature scale...")
 print("=" * 70)
 
-oral_mean = y_fit.mean()
 fh_mean = df[fh_col].mean()
 print(f"Oral temp mean: {oral_mean:.2f}")
 print(f"Forehead temp mean: {fh_mean:.2f}")
@@ -200,7 +201,7 @@ else:
 
 print(f"\nFinal calibration (°C → °C):")
 print(f"  oral_temp_C = {slope_c:.6f} * forehead_skin_temp_C + {intercept_c:.6f}")
-print(f"  MAE: ±{mae_c:.4f}°C")
+print(f"  UCI training MAE: {mae_c:.4f} °C")
 
 # ── Step 5: Save calibration parameters ─────────────────────────────────────
 
@@ -245,7 +246,7 @@ with open(cal_path, 'w') as f:
 print(f"Saved to: {cal_path}")
 print(f"\nCalibration summary:")
 print(f"  oral_C = {slope_c:.4f} * forehead_skin_C + {intercept_c:.4f}")
-print(f"  MAE: ±{mae_c:.4f}°C  |  R²: {r2_lr:.4f}")
+print(f"  UCI training MAE: {mae_c:.4f} °C  |  R²: {r2_lr:.4f}")
 print(f"  Valid forehead input range: {calibration['forehead_temp_range_c']['min']:.1f}–{calibration['forehead_temp_range_c']['max']:.1f}°C")
 print(f"\n** IMPORTANT: See honesty_notes in calibration_params.json for caveats.")
 print("Done.")

@@ -1,0 +1,9 @@
+video,native_window_s,face_cycles_min,half1_cycles_min,half2_cycles_min,face_peak_power_fraction,background_cycles_min,frozen_face_cycles_min,background_to_face_rms,frozen_to_face_rms,waveform_status,reason,verified_heart_rate_beats_min
+video/test/FLIR_20261126_023122.mp4,31.92,90.2,73.0,87.0,0.36,73.8,78.8,4.494,0.269,review,weak or unstable face waveform,
+video/test/FLIR_20261126_024459.mp4,31.91,82.0,56.6,64.0,0.356,91.1,78.8,2.893,0.251,review,weak face tracking | weak or unstable face waveform | frozen face peak overlaps,
+video/test/FLIR_20261126_025959.mp4,31.83,77.1,73.0,78.8,0.197,77.1,78.8,5.008,0.56,review,weak or unstable face waveform | frozen face peak overlaps,
+video/test/FLIR_20261126_031439.mp4,31.92,59.1,55.0,57.4,0.268,78.8,78.8,3.445,0.372,review,weak or unstable face waveform,
+video/test/FLIR_20261214_021944.mp4,31.8,78.8,77.1,107.5,0.218,78.8,78.8,3.483,0.299,review,weak face tracking | weak or unstable face waveform | background peak overlaps | frozen face peak overlaps,
+video/test/FLIR_20261214_023126.mp4,31.76,77.9,79.6,55.0,0.294,78.8,78.8,1.103,0.466,review,weak or unstable face waveform | background peak overlaps | frozen face peak overlaps,
+video/test/FLIR_20261214_024244.mp4,31.85,56.6,97.6,54.1,0.251,64.0,78.8,1.76,0.313,review,weak or unstable face waveform,
+video/test/FLIR_20261214_025937.mp4,31.86,85.3,59.9,87.0,0.301,90.2,78.8,2.124,0.301,review,weak or unstable face waveform,

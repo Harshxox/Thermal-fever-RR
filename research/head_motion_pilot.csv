@@ -1,0 +1,9 @@
+video,continuous_window_s,motion_cycles_min,left_cycles_min,right_cycles_min,first_half_cycles_min,second_half_cycles_min,background_flow_coverage,relation_to_respiration,technical_status,reason,heart_rate_beats_min
+video/test/FLIR_20261126_023122.mp4,57.62,68.3,68.3,68.3,79.6,81.1,1.0,breathing reference uncertain,review,weak or inconsistent regional peak | inconsistent halves | unconfirmed by forehead intensity,
+video/test/FLIR_20261126_024459.mp4,59.12,83.2,83.0,83.2,67.3,65.5,0.96,breathing reference uncertain,review,weak face tracking | weak or inconsistent regional peak | inconsistent halves | unconfirmed by forehead intensity,
+video/test/FLIR_20261126_025959.mp4,58.24,96.8,96.8,96.8,79.1,93.0,0.99,outside checked harmonics,review,weak or inconsistent regional peak | inconsistent halves | unconfirmed by forehead intensity,
+video/test/FLIR_20261126_031439.mp4,59.68,60.8,54.3,60.8,61.8,59.5,0.996,breathing reference uncertain,review,weak or inconsistent regional peak | unconfirmed by forehead intensity,
+video/test/FLIR_20261214_021944.mp4,58.34,68.7,68.2,69.0,60.9,69.3,0.994,breathing reference uncertain,review,weak face tracking | weak or inconsistent regional peak | inconsistent halves | unconfirmed by forehead intensity,
+video/test/FLIR_20261214_023126.mp4,56.62,88.6,58.1,95.3,96.3,95.6,0.998,breathing reference uncertain,review,feature tracking gap | weak or inconsistent regional peak | inconsistent halves | unconfirmed by forehead intensity,
+video/test/FLIR_20261214_024244.mp4,62.03,64.9,64.9,102.4,51.9,56.0,1.0,possible breathing harmonic,review,weak or inconsistent regional peak | inconsistent halves | background peak overlaps | ambiguous breathing harmonic | unconfirmed by forehead intensity,
+video/test/FLIR_20261214_025937.mp4,57.86,61.8,61.8,61.5,82.0,60.7,0.982,outside checked harmonics,review,weak or inconsistent regional peak | inconsistent halves | unconfirmed by forehead intensity,

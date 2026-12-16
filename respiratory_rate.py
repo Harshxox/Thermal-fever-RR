@@ -1,25 +1,8 @@
-"""
-respiratory_rate.py -- Respiratory Rate estimation from thermal video.
+"""CLI and public entry point for breathing-rate estimation from thermal video.
 
-Pipeline:
-  1. Load thermal video (grayscale or convert from BGR)
-  2. Per-frame: detect nasal ROI via MediaPipe Face Mesh (landmarks 4 & 13)
-  3. Extract mean pixel intensity within the nasal ROI for each frame
-  4. Z-score normalize the intensity signal
-  5. Butterworth bandpass filter (0.1 - 0.5 Hz = 6 - 30 breaths/min)
-  6. Peak detection (scipy.signal.find_peaks) -> count peaks -> breaths/min
-
-References:
-  - IMPLEMENTATION_PLAN.md (Tier 1, item 2)
-  - Contactless-Vital-Sign-Mearuremet-main reference repo
-  - Standard adult resting RR: 12-20 bpm (bradypnea < 12, tachypnea > 20)
-
-Honesty notes:
-  - This has NOT been validated on a large dataset.
-  - Accuracy depends on thermal video quality, frame rate, and subject distance.
-  - The nasal ROI tracking via MediaPipe Face Mesh may not work reliably on
-    thermal images (it was trained on RGB); fallback to fixed-region tracking
-    is provided.
+The current estimator in breathing.py tracks a nasal region and evaluates the
+dominant frequency of its brightness. The legacy peak-counting implementation
+is retained here for reproducing the earlier rr_model.py experiments.
 """
 
 import cv2
@@ -147,7 +130,7 @@ def _bandpass_filter(signal, fps, low_hz=0.1, high_hz=0.5, order=3):
     return filtered
 
 
-def estimate_respiratory_rate(video_path, debug=False):
+def estimate_legacy_respiratory_rate(video_path, debug=False):
     """Estimate respiratory rate from a thermal video file.
     
     Args:
@@ -394,6 +377,15 @@ def estimate_respiratory_rate(video_path, debug=False):
         }
     
     return result
+
+
+def estimate_respiratory_rate(video_path, debug=False):
+    """Analyze a video with the deployed tracked-nose spectral estimator."""
+    from breathing import ROOT, estimate_breathing
+    from pathlib import Path
+    path = Path(video_path).resolve()
+    recording = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else None
+    return estimate_breathing(path, debug=debug, recording=recording)
 
 
 def classify_rr(rr_bpm):

@@ -1,0 +1,9 @@
+video,native_avg_fps,max_frame_gap_s,left_forehead_cycles_min,right_forehead_cycles_min,first_half_cycles_min,second_half_cycles_min,technical_screen,reason,heart_rate_beats_min
+video/test/FLIR_20261126_023122.mp4,8.57,1.531,76.1,79.4,74.6,85.6,review,forehead regions disagree or have weak peaks | unstable across halves,
+video/test/FLIR_20261126_024459.mp4,8.58,1.5,55.3,55.5,55.3,87.0,review,weak tracking | forehead regions disagree or have weak peaks | unstable across halves | background or motion peak overlaps,
+video/test/FLIR_20261126_025959.mp4,8.54,1.508,73.5,63.0,83.8,58.8,review,forehead regions disagree or have weak peaks | unstable across halves | background or motion peak overlaps,
+video/test/FLIR_20261126_031439.mp4,8.55,1.463,73.9,74.2,101.7,56.6,review,forehead regions disagree or have weak peaks | unstable across halves,
+video/test/FLIR_20261214_021944.mp4,8.55,1.448,64.1,64.6,57.8,61.1,review,weak tracking | forehead regions disagree or have weak peaks | background or motion peak overlaps,
+video/test/FLIR_20261214_023126.mp4,8.53,1.477,51.7,83.0,68.2,83.7,review,forehead regions disagree or have weak peaks | unstable across halves,
+video/test/FLIR_20261214_024244.mp4,8.77,0.207,60.1,56.3,90.2,85.6,review,forehead regions disagree or have weak peaks | unstable across halves,
+video/test/FLIR_20261214_025937.mp4,8.53,1.499,68.5,68.7,71.5,69.2,review,forehead regions disagree or have weak peaks,

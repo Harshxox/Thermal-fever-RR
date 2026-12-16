@@ -20,6 +20,7 @@ roi_debug_*.png
 
 # Dataset images (too large for GitHub)
 data set/
+/video/
 
 # Large archives and downloaded zip packages
 *.zip

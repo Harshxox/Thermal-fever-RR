@@ -1,0 +1,1025 @@
+{
+  "features": [
+    "nasal_mean_peak_interval_br_min",
+    "nasal_mean_spectral_br_min",
+    "contrast_spectral_candidate_br_min",
+    "contrast_peak_interval_br_min",
+    "first_half_br_min",
+    "second_half_br_min",
+    "tracking_fraction",
+    "peak_power_fraction",
+    "control_correlation"
+  ],
+  "n_videos": 74,
+  "n_participants": 29,
+  "full": {
+    "weights": [
+      0.1648404188225303,
+      0.40392513840753114,
+      0.06467709152312533,
+      0.16800851276317091,
+      0.18901001418547198,
+      0.001101226109949569,
+      -3.2460775333606704,
+      0.7078021502544202,
+      1.2859173685100422
+    ],
+    "fill": [
+      16.2,
+      12.2,
+      12.45,
+      15.5,
+      13.5,
+      13.25,
+      0.976,
+      0.5609999999999999,
+      0.4185
+    ],
+    "intercept": 1.6446613415684563
+  },
+  "held_out": {
+    "abhishek": {
+      "weights": [
+        0.1599338382246746,
+        0.41907145991300043,
+        0.11989326960028533,
+        0.12895665905123174,
+        0.19892918085609693,
+        -0.05503579089819546,
+        -2.5461900628141985,
+        0.36235328437422215,
+        2.427057546406955
+      ],
+      "fill": [
+        15.9,
+        12.2,
+        12.8,
+        15.5,
+        13.6,
+        13.1,
+        0.9804999999999999,
+        0.586,
+        0.4405
+      ],
+      "intercept": 1.0231698539765723
+    },
+    "ahaon": {
+      "weights": [
+        0.17309982542382238,
+        0.3988730978129996,
+        0.07318192491480352,
+        0.15244113535751025,
+        0.1909789241304997,
+        0.0018449936143279553,
+        -3.391278520067439,
+        -0.10356438536481083,
+        1.045237981503823
+      ],
+      "fill": [
+        16.2,
+        12.1,
+        12.2,
+        15.5,
+        13.25,
+        13.1,
+        0.974,
+        0.508,
+        0.4185
+      ],
+      "intercept": 2.2508682907055455
+    },
+    "akash": {
+      "weights": [
+        0.16833377719222528,
+        0.3974015511043152,
+        0.05925753746531688,
+        0.171357040723127,
+        0.1833668401912469,
+        0.009018040071402326,
+        -3.173189157381108,
+        0.620196526432635,
+        1.2230457396914203
+      ],
+      "fill": [
+        16.2,
+        12.2,
+        12.45,
+        15.3,
+        13.5,
+        13.1,
+        0.976,
+        0.5609999999999999,
+        0.4185
+      ],
+      "intercept": 1.7245622676545533
+    },
+    "alec": {
+      "weights": [
+        0.1688440516302203,
+        0.4026714379877053,
+        0.06538536717449786,
+        0.1688102086353011,
+        0.1885002984773246,
+        0.0009952468843355924,
+        -3.2175066907224132,
+        0.8585122096936659,
+        1.1963347346295892
+      ],
+      "fill": [
+        16.2,
+        12.1,
+        12.45,
+        15.5,
+        13.5,
+        13.25,
+        0.9804999999999999,
+        0.5305,
+        0.431
+      ],
+      "intercept": 1.545149842254066
+    },
+    "allen": {
+      "weights": [
+        0.16777066144224387,
+        0.4039803963659257,
+        0.06300418327356584,
+        0.16932923570369113,
+        0.18798524620727042,
+        -0.0003994282029085976,
+        -3.222383452660226,
+        0.7044872170099072,
+        1.3103778797815835
+      ],
+      "fill": [
+        15.9,
+        12.2,
+        12.45,
+        15.5,
+        13.5,
+        13.25,
+        0.9784999999999999,
+        0.5609999999999999,
+        0.412
+      ],
+      "intercept": 1.6202572069956673
+    },
+    "arnab": {
+      "weights": [
+        0.18524505979322126,
+        0.4082772112045604,
+        0.06025004194068829,
+        0.16535055878304794,
+        0.20413631637054167,
+        0.012048994437943387,
+        -3.4545434759775686,
+        0.6346338420734776,
+        1.6063848191411325
+      ],
+      "fill": [
+        16.2,
+        12.3,
+        12.8,
+        15.6,
+        13.5,
+        13.5,
+        0.976,
+        0.5305,
+        0.4185
+      ],
+      "intercept": 0.9705946974860602
+    },
+    "arpith": {
+      "weights": [
+        0.15927887534626287,
+        0.4034922709062322,
+        0.05505645551296205,
+        0.16834008163163267,
+        0.18396296690372346,
+        0.01776374762868341,
+        -3.181391658511047,
+        0.5380252760559951,
+        1.537089359122717
+      ],
+      "fill": [
+        16.2,
+        12.2,
+        12.45,
+        15.6,
+        13.5,
+        13.25,
+        0.974,
+        0.5609999999999999,
+        0.4185
+      ],
+      "intercept": 1.6360041784043062
+    },
+    "chaithra": {
+      "weights": [
+        0.1639503364328235,
+        0.39863449207368457,
+        0.05580987762347035,
+        0.17706214286093303,
+        0.1919253974691834,
+        0.0008683855907777021,
+        -3.266552732653075,
+        0.8325830231258663,
+        1.3223653756493234
+      ],
+      "fill": [
+        16.2,
+        12.2,
+        12.45,
+        15.3,
+        13.5,
+        13.25,
+        0.974,
+        0.586,
+        0.4185
+      ],
+      "intercept": 1.579290330438564
+    },
+    "dais": {
+      "weights": [
+        0.17376664302719055,
+        0.40299788859052466,
+        0.06495084413247759,
+        0.14943435084575038,
+        0.20006966386680086,
+        0.002974021148608839,
+        -3.1039385750154542,
+        0.6479226357778447,
+        1.1431232043805641
+      ],
+      "fill": [
+        16.2,
+        12.3,
+        12.8,
+        15.5,
+        13.5,
+        13.5,
+        0.976,
+        0.586,
+        0.4185
+      ],
+      "intercept": 1.6041702099016586
+    },
+    "jefferson": {
+      "weights": [
+        0.18223668467852405,
+        0.41221152460020605,
+        0.020777409335838402,
+        0.18375963944844195,
+        0.20487227411819028,
+        -0.014983625598813256,
+        -3.1031049807526356,
+        0.651937070884721,
+        1.1969291079491176
+      ],
+      "fill": [
+        15.9,
+        12.3,
+        12.45,
+        15.3,
+        13.25,
+        13.25,
+        0.976,
+        0.5609999999999999,
+        0.4185
+      ],
+      "intercept": 1.5974469366854809
+    },
+    "jerinphilp": {
+      "weights": [
+        0.16526878086532912,
+        0.4024183562673465,
+        0.06469905743242363,
+        0.1688435696726238,
+        0.18986690640840456,
+        0.0012199931675045297,
+        -3.2403269871516405,
+        0.7169898596953841,
+        1.2930442959102564
+      ],
+      "fill": [
+        16.2,
+        12.2,
+        12.45,
+        15.5,
+        13.5,
+        13.25,
+        0.974,
+        0.5305,
+        0.412
+      ],
+      "intercept": 1.6200305571670732
+    },
+    "judah": {
+      "weights": [
+        0.16511573720015088,
+        0.39721251128302837,
+        0.057559639550662886,
+        0.20291933179330318,
+        0.18261028425843145,
+        -0.013588625045838116,
+        -3.206552066947217,
+        0.7827877742259195,
+        1.3838782550372446
+      ],
+      "fill": [
+        16.2,
+        12.2,
+        12.45,
+        15.5,
+        13.6,
+        13.5,
+        0.9804999999999999,
+        0.586,
+        0.4265
+      ],
+      "intercept": 1.477425872996493
+    },
+    "justin": {
+      "weights": [
+        0.20405762571968697,
+        0.37508342638721315,
+        0.07967816124792257,
+        0.12736102923499282,
+        0.16526181085734243,
+        0.04258997058016029,
+        -3.1912260714705845,
+        0.39893559180562643,
+        1.025523650327966
+      ],
+      "fill": [
+        16.05,
+        12.3,
+        12.45,
+        15.4,
+        13.6,
+        13.25,
+        0.9804999999999999,
+        0.586,
+        0.4185
+      ],
+      "intercept": 1.929891842437069
+    },
+    "kongara": {
+      "weights": [
+        0.1643585192107103,
+        0.4074007788679948,
+        0.06764403455900692,
+        0.16480339708481467,
+        0.1860897956000902,
+        0.002322109300223802,
+        -3.277815551682731,
+        0.7935393878293941,
+        1.1580240218037263
+      ],
+      "fill": [
+        16.2,
+        12.3,
+        12.45,
+        15.5,
+        13.5,
+        13.5,
+        0.9804999999999999,
+        0.586,
+        0.412
+      ],
+      "intercept": 1.6514969080531259
+    },
+    "manisha": {
+      "weights": [
+        0.1638903667610258,
+        0.4045773796689063,
+        0.06371887142744759,
+        0.16830596044321278,
+        0.18950987090801585,
+        0.000923520149662461,
+        -3.2464198217124345,
+        0.6920781229843214,
+        1.280266330584454
+      ],
+      "fill": [
+        16.2,
+        12.2,
+        12.45,
+        15.5,
+        13.5,
+        13.25,
+        0.976,
+        0.5305,
+        0.4185
+      ],
+      "intercept": 1.6592430668461233
+    },
+    "marry": {
+      "weights": [
+        0.10739447919465565,
+        0.40724957823358837,
+        0.1123858923695876,
+        0.09993298265911532,
+        0.21382181132233005,
+        0.011610247681492254,
+        -2.9853954716815663,
+        -0.045997640722653596,
+        1.279800785435918
+      ],
+      "fill": [
+        16.2,
+        12.1,
+        12.2,
+        15.5,
+        13.1,
+        13.1,
+        0.976,
+        0.5609999999999999,
+        0.4185
+      ],
+      "intercept": 2.7535980023120032
+    },
+    "nibin": {
+      "weights": [
+        0.17371109666891071,
+        0.39263412328124137,
+        0.07195457325207616,
+        0.1859670345319133,
+        0.17464740386061084,
+        -0.017083582695654784,
+        -3.570323823931622,
+        0.8811811724073414,
+        1.0326408291821898
+      ],
+      "fill": [
+        16.2,
+        12.2,
+        12.45,
+        15.5,
+        13.5,
+        13.25,
+        0.9804999999999999,
+        0.5305,
+        0.4185
+      ],
+      "intercept": 2.0637356751749394
+    },
+    "nithin": {
+      "weights": [
+        0.12526156222003443,
+        0.33429295133683423,
+        0.05361232646995135,
+        0.20641571639391795,
+        0.19178396521624805,
+        0.07207172456315417,
+        -3.3439694846565313,
+        0.9619428836602751,
+        0.9158223926907348
+      ],
+      "fill": [
+        15.9,
+        12.1,
+        12.2,
+        15.3,
+        13.5,
+        13.25,
+        0.974,
+        0.586,
+        0.431
+      ],
+      "intercept": 1.8390268789834625
+    },
+    "parthiv": {
+      "weights": [
+        0.14827785018026038,
+        0.40808122208306136,
+        0.07624171163463855,
+        0.19327169841581004,
+        0.18235742839502803,
+        0.0021986155321499744,
+        -3.1216921785237886,
+        0.3540307229595622,
+        1.48040763720196
+      ],
+      "fill": [
+        15.9,
+        12.1,
+        12.2,
+        15.5,
+        13.5,
+        13.25,
+        0.974,
+        0.5609999999999999,
+        0.4185
+      ],
+      "intercept": 1.4617331329968835
+    },
+    "pregin": {
+      "weights": [
+        0.1747615598289223,
+        0.3924993459752265,
+        0.040928221682023716,
+        0.2104395736631369,
+        0.1954155142858757,
+        0.006133648798841638,
+        -3.010467204114225,
+        1.1215983445469393,
+        0.8839460835222083
+      ],
+      "fill": [
+        16.2,
+        12.3,
+        12.8,
+        15.6,
+        13.6,
+        13.5,
+        0.9804999999999999,
+        0.5609999999999999,
+        0.412
+      ],
+      "intercept": 0.8431979130985461
+    },
+    "rani": {
+      "weights": [
+        0.16405495463414366,
+        0.40382303026442207,
+        0.05625475179525952,
+        0.17327726079059522,
+        0.1858875852588304,
+        0.004108518846760074,
+        -3.247456759606625,
+        0.8162810395774519,
+        1.4888552060921834
+      ],
+      "fill": [
+        16.2,
+        12.1,
+        12.2,
+        15.3,
+        13.25,
+        13.25,
+        0.974,
+        0.586,
+        0.4185
+      ],
+      "intercept": 1.5149368768004354
+    },
+    "rehyan": {
+      "weights": [
+        0.14815713109829917,
+        0.411551197824946,
+        0.06870517890074265,
+        0.18838536491739907,
+        0.18464054426191312,
+        0.002299842356605161,
+        -3.2100023844072316,
+        0.6631145401077462,
+        1.2380725336055716
+      ],
+      "fill": [
+        16.2,
+        12.2,
+        12.45,
+        15.5,
+        13.5,
+        13.25,
+        0.974,
+        0.5305,
+        0.4185
+      ],
+      "intercept": 1.5230241367361401
+    },
+    "ryan": {
+      "weights": [
+        0.1819444863338419,
+        0.39855815309172793,
+        0.06825261133876845,
+        0.16581960890980252,
+        0.1870412483364823,
+        -0.004684176296689777,
+        -3.3101310941644946,
+        0.872835472220581,
+        1.3922258691271658
+      ],
+      "fill": [
+        16.2,
+        12.1,
+        12.45,
+        15.5,
+        13.5,
+        13.25,
+        0.974,
+        0.586,
+        0.431
+      ],
+      "intercept": 1.413217264511557
+    },
+    "sam": {
+      "weights": [
+        0.1880479274976826,
+        0.39842150456550013,
+        0.06648633071446065,
+        0.16392990234581525,
+        0.17868771908634234,
+        -0.0058117496114725165,
+        -3.1469219845108936,
+        0.6444538818255683,
+        1.2804437652347973
+      ],
+      "fill": [
+        15.9,
+        12.2,
+        12.55,
+        15.6,
+        13.6,
+        13.25,
+        0.976,
+        0.586,
+        0.4185
+      ],
+      "intercept": 1.6365952333234155
+    },
+    "sathish": {
+      "weights": [
+        0.15941586720145132,
+        0.4057176599363027,
+        0.06830913743469867,
+        0.16404548276559228,
+        0.188943027402904,
+        -0.01495357781758253,
+        -3.31404830392201,
+        1.0036967616646244,
+        1.066520082592805
+      ],
+      "fill": [
+        16.2,
+        12.2,
+        12.45,
+        15.5,
+        13.5,
+        13.25,
+        0.974,
+        0.5609999999999999,
+        0.412
+      ],
+      "intercept": 1.8866966285127944
+    },
+    "sharbin": {
+      "weights": [
+        0.1707764085652038,
+        0.37917348466733314,
+        0.08039083470866229,
+        0.1729435698261909,
+        0.1890782901713456,
+        -0.009371155139640545,
+        -3.886778741594939,
+        1.5866291352500814,
+        1.144243066387972
+      ],
+      "fill": [
+        16.2,
+        12.1,
+        12.45,
+        15.5,
+        13.5,
+        13.1,
+        0.983,
+        0.517,
+        0.431
+      ],
+      "intercept": 1.89664547583709
+    },
+    "sree": {
+      "weights": [
+        0.16444335899566404,
+        0.4020279266222942,
+        0.06535177664116759,
+        0.168341998501094,
+        0.18877380276994327,
+        0.0016525957141886886,
+        -3.2371756093203867,
+        0.7246769600859727,
+        1.278570799713443
+      ],
+      "fill": [
+        16.2,
+        12.2,
+        12.45,
+        15.5,
+        13.6,
+        13.1,
+        0.974,
+        0.5609999999999999,
+        0.431
+      ],
+      "intercept": 1.6476918357524255
+    },
+    "surendra": {
+      "weights": [
+        0.16648003208724002,
+        0.40015760187960386,
+        0.06711898950827441,
+        0.16557781641548297,
+        0.18931229598445254,
+        0.0021886029410493036,
+        -3.260684081034567,
+        0.7015681457688039,
+        1.3265855448564157
+      ],
+      "fill": [
+        16.2,
+        12.3,
+        12.45,
+        15.6,
+        13.5,
+        13.25,
+        0.976,
+        0.5535,
+        0.412
+      ],
+      "intercept": 1.6608805717785025
+    },
+    "suriya": {
+      "weights": [
+        0.14155995311938221,
+        0.4170441646744582,
+        0.0699452805314287,
+        0.13304501525519968,
+        0.18675011158114388,
+        0.013033798997676437,
+        -3.283862282432652,
+        0.9039902605491936,
+        1.2554596761897872
+      ],
+      "fill": [
+        16.2,
+        12.3,
+        12.8,
+        15.5,
+        13.25,
+        13.5,
+        0.9804999999999999,
+        0.586,
+        0.412
+      ],
+      "intercept": 2.0615047942068294
+    }
+  },
+  "training_groups": {
+    "video/traning/Abhishek with pacer(12).mp4": "abhishek",
+    "video/traning/Abhishek with pacer(16).mp4": "abhishek",
+    "video/traning/Abhishek with pacer(20).mp4": "abhishek",
+    "video/traning/Abhishek with pacer(24).mp4": "abhishek",
+    "video/traning/Abhishek with pacer(8).mp4": "abhishek",
+    "video/traning/Abhishek_24.mp4": "abhishek",
+    "video/traning/ahaon with pacer (12).mp4": "ahaon",
+    "video/traning/ahaon with pacer (16).mp4": "ahaon",
+    "video/traning/ahaon with pacer (20).mp4": "ahaon",
+    "video/traning/ahaon with pacer(24).mp4": "ahaon",
+    "video/traning/ahaon with pacer(8).mp4": "ahaon",
+    "video/traning/ahaon_20.mp4": "ahaon",
+    "video/traning/Akash N With Pacer(8).mp4": "akash",
+    "video/traning/Akash_15.mp4": "akash",
+    "video/traning/Alec with 12 pacer.mp4": "alec",
+    "video/traning/Alec_15.mp4": "alec",
+    "video/traning/Allen Bobby with pacer(12).mp4": "allen",
+    "video/traning/Allen_19.mp4": "allen",
+    "video/traning/Arnab with pacer(12).mp4": "arnab",
+    "video/traning/Arnab_11.mp4": "arnab",
+    "video/traning/Arpith Nambiar With Pacer(8).mp4": "arpith",
+    "video/traning/Arpith Nambiar_14.mp4": "arpith",
+    "video/traning/Chaithra Reddy With Pacer(12).mp4": "chaithra",
+    "video/traning/Chaithra Reddy_19.mp4": "chaithra",
+    "video/traning/Dais Jose with Pacer(12).mp4": "dais",
+    "video/traning/Dais Jose_14.mp4": "dais",
+    "video/traning/Jefferson With Pacer(8).mp4": "jefferson",
+    "video/traning/Jefferson_18.mp4": "jefferson",
+    "video/traning/JerinPhilp With Pacer(12).mp4": "jerinphilp",
+    "video/traning/Jerinphilp_19.mp4": "jerinphilp",
+    "video/traning/Judah With Pacer(8).mp4": "judah",
+    "video/traning/Judah_16.mp4": "judah",
+    "video/traning/Justin With Pacer(8).mp4": "justin",
+    "video/traning/Justin_15.mp4": "justin",
+    "video/traning/Kongara Akhila With Pacer(12).mp4": "kongara",
+    "video/traning/Kongara Akhila_14.mp4": "kongara",
+    "video/traning/Manisha N With Pacer(12).mp4": "manisha",
+    "video/traning/Manisha N_22.mp4": "manisha",
+    "video/traning/Marry with pacer (12).mp4": "marry",
+    "video/traning/Marry with pacer (16).mp4": "marry",
+    "video/traning/Marry with pacer (20).mp4": "marry",
+    "video/traning/Marry with pacer (24).mp4": "marry",
+    "video/traning/Marry with pacer (8).mp4": "marry",
+    "video/traning/Marry_14.mp4": "marry",
+    "video/traning/Nibin With Pacer(8).mp4": "nibin",
+    "video/traning/Nibin_23.mp4": "nibin",
+    "video/traning/Nithin Prakas With Pacer(8).mp4": "nithin",
+    "video/traning/Nithin Prakas_25.mp4": "nithin",
+    "video/traning/Parthiv Saha With Pacer(12).mp4": "parthiv",
+    "video/traning/Parthiv Saha_14.mp4": "parthiv",
+    "video/traning/Pregin Athish E With Pacer(8).mp4": "pregin",
+    "video/traning/Pregin Athish E_15.mp4": "pregin",
+    "video/traning/Rani With Pacer(20).mp4": "rani",
+    "video/traning/Rani_16.mp4": "rani",
+    "video/traning/Rehyan With Pacer(12).mp4": "rehyan",
+    "video/traning/Rehyan_20.mp4": "rehyan",
+    "video/traning/Ryan Bennet With Pacer(12).mp4": "ryan",
+    "video/traning/Ryan Bennet_15.mp4": "ryan",
+    "video/traning/Sam Clintfood With Pacer(8).mp4": "sam",
+    "video/traning/Sam Clintfood_13.mp4": "sam",
+    "video/traning/Sathish(faculty) With Pacer(12).mp4": "sathish",
+    "video/traning/Sathish(Faculty)_22.mp4": "sathish",
+    "video/traning/Sharbin with pacer(12).mp4": "sharbin",
+    "video/traning/Sharbin with pacer(16).mp4": "sharbin",
+    "video/traning/Sharbin with pacer(20).mp4": "sharbin",
+    "video/traning/Sharbin with pacer(24).mp4": "sharbin",
+    "video/traning/Sharbin with pacer(8).mp4": "sharbin",
+    "video/traning/Sharbin_22 .mp4": "sharbin",
+    "video/traning/Sree Harip With Pacer(12).mp4": "sree",
+    "video/traning/Sree Harip_13.mp4": "sree",
+    "video/traning/Surandra Kumar S_14.mp4": "surendra",
+    "video/traning/Surendra Kumar S with Pacer(12).mp4": "surendra",
+    "video/traning/Suriya With Pacer(8).mp4": "suriya",
+    "video/traning/Suriya_20.mp4": "suriya"
+  },
+  "metrics": [
+    {
+      "filename_reference_group": "all",
+      "method": "training-fold median",
+      "analyzable": 74,
+      "total": 74,
+      "coverage": 1.0,
+      "mae_br_min": 4.095,
+      "bias_br_min": -0.716,
+      "within_2_br_min_fraction": 0.5
+    },
+    {
+      "filename_reference_group": "all",
+      "method": "subject-held-out ridge",
+      "analyzable": 74,
+      "total": 74,
+      "coverage": 1.0,
+      "mae_br_min": 2.025,
+      "bias_br_min": -0.057,
+      "within_2_br_min_fraction": 0.649
+    },
+    {
+      "filename_reference_group": "all",
+      "method": "nasal luminance peak interval",
+      "analyzable": 73,
+      "total": 74,
+      "coverage": 0.986,
+      "mae_br_min": 2.853,
+      "bias_br_min": 1.177,
+      "within_2_br_min_fraction": 0.548
+    },
+    {
+      "filename_reference_group": "all",
+      "method": "nasal luminance spectrum",
+      "analyzable": 74,
+      "total": 74,
+      "coverage": 1.0,
+      "mae_br_min": 1.828,
+      "bias_br_min": -0.596,
+      "within_2_br_min_fraction": 0.743
+    },
+    {
+      "filename_reference_group": "all",
+      "method": "nasal-minus-cheek spectrum",
+      "analyzable": 74,
+      "total": 74,
+      "coverage": 1.0,
+      "mae_br_min": 2.384,
+      "bias_br_min": -1.116,
+      "within_2_br_min_fraction": 0.689
+    },
+    {
+      "filename_reference_group": "all",
+      "method": "nasal-minus-cheek spectrum with quality checks",
+      "analyzable": 22,
+      "total": 74,
+      "coverage": 0.297,
+      "mae_br_min": 1.145,
+      "bias_br_min": 0.391,
+      "within_2_br_min_fraction": 0.818
+    },
+    {
+      "filename_reference_group": "normal breathing filename",
+      "method": "training-fold median",
+      "analyzable": 29,
+      "total": 29,
+      "coverage": 1.0,
+      "mae_br_min": 3.621,
+      "bias_br_min": -3.276,
+      "within_2_br_min_fraction": 0.517
+    },
+    {
+      "filename_reference_group": "normal breathing filename",
+      "method": "subject-held-out ridge",
+      "analyzable": 29,
+      "total": 29,
+      "coverage": 1.0,
+      "mae_br_min": 2.072,
+      "bias_br_min": -1.488,
+      "within_2_br_min_fraction": 0.655
+    },
+    {
+      "filename_reference_group": "normal breathing filename",
+      "method": "nasal luminance peak interval",
+      "analyzable": 28,
+      "total": 29,
+      "coverage": 0.966,
+      "mae_br_min": 2.354,
+      "bias_br_min": -0.839,
+      "within_2_br_min_fraction": 0.607
+    },
+    {
+      "filename_reference_group": "normal breathing filename",
+      "method": "nasal luminance spectrum",
+      "analyzable": 29,
+      "total": 29,
+      "coverage": 1.0,
+      "mae_br_min": 2.859,
+      "bias_br_min": -1.859,
+      "within_2_br_min_fraction": 0.552
+    },
+    {
+      "filename_reference_group": "normal breathing filename",
+      "method": "nasal-minus-cheek spectrum",
+      "analyzable": 29,
+      "total": 29,
+      "coverage": 1.0,
+      "mae_br_min": 2.959,
+      "bias_br_min": -1.848,
+      "within_2_br_min_fraction": 0.621
+    },
+    {
+      "filename_reference_group": "normal breathing filename",
+      "method": "nasal-minus-cheek spectrum with quality checks",
+      "analyzable": 11,
+      "total": 29,
+      "coverage": 0.379,
+      "mae_br_min": 1.545,
+      "bias_br_min": 0.255,
+      "within_2_br_min_fraction": 0.727
+    },
+    {
+      "filename_reference_group": "pacer target",
+      "method": "training-fold median",
+      "analyzable": 45,
+      "total": 45,
+      "coverage": 1.0,
+      "mae_br_min": 4.4,
+      "bias_br_min": 0.933,
+      "within_2_br_min_fraction": 0.489
+    },
+    {
+      "filename_reference_group": "pacer target",
+      "method": "subject-held-out ridge",
+      "analyzable": 45,
+      "total": 45,
+      "coverage": 1.0,
+      "mae_br_min": 1.995,
+      "bias_br_min": 0.866,
+      "within_2_br_min_fraction": 0.644
+    },
+    {
+      "filename_reference_group": "pacer target",
+      "method": "nasal luminance peak interval",
+      "analyzable": 45,
+      "total": 45,
+      "coverage": 1.0,
+      "mae_br_min": 3.164,
+      "bias_br_min": 2.431,
+      "within_2_br_min_fraction": 0.511
+    },
+    {
+      "filename_reference_group": "pacer target",
+      "method": "nasal luminance spectrum",
+      "analyzable": 45,
+      "total": 45,
+      "coverage": 1.0,
+      "mae_br_min": 1.164,
+      "bias_br_min": 0.218,
+      "within_2_br_min_fraction": 0.867
+    },
+    {
+      "filename_reference_group": "pacer target",
+      "method": "nasal-minus-cheek spectrum",
+      "analyzable": 45,
+      "total": 45,
+      "coverage": 1.0,
+      "mae_br_min": 2.013,
+      "bias_br_min": -0.644,
+      "within_2_br_min_fraction": 0.733
+    },
+    {
+      "filename_reference_group": "pacer target",
+      "method": "nasal-minus-cheek spectrum with quality checks",
+      "analyzable": 11,
+      "total": 45,
+      "coverage": 0.244,
+      "mae_br_min": 0.745,
+      "bias_br_min": 0.527,
+      "within_2_br_min_fraction": 0.909
+    }
+  ]
+}

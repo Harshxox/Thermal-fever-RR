@@ -1,0 +1,115 @@
+recording,split,reference_type,reference_br_min,nasal_spectrum_br_min,usable_rr_br_min,quality,reason,ridge_br_min,ridge_evaluation,analyzed_seconds,detected_peaks,tracking_fraction
+video/traning/Abhishek with pacer(12).mp4,training,Pacer target,12,12.0,12.0,usable,,11.4,participant held out,53.75,12,0.986
+video/traning/Abhishek with pacer(16).mp4,training,Pacer target,16,15.2,,review,Nose tracking was inconsistent. The two halves have different dominant rates. The waveform closely follows cheek brightness or head motion.,13.0,participant held out,56.75,13,0.414
+video/traning/Abhishek with pacer(20).mp4,training,Pacer target,20,19.9,,review,Nose tracking was inconsistent.,21.4,participant held out,55.25,16,0.33
+video/traning/Abhishek with pacer(24).mp4,training,Pacer target,24,24.1,24.1,usable,,22.8,participant held out,52.25,20,0.99
+video/traning/Abhishek with pacer(8).mp4,training,Pacer target,8,8.4,,review,Nose tracking was inconsistent.,11.5,participant held out,55.25,16,0.172
+video/traning/Abhishek_24.mp4,training,Filename count,24,10.3,,review,Nose tracking was inconsistent. The breathing-frequency peak is weak. The two halves have different dominant rates.,13.3,participant held out,56.0,15,0.04
+video/traning/ahaon with pacer (12).mp4,training,Pacer target,12,11.7,11.7,usable,,10.9,participant held out,58.0,11,0.991
+video/traning/ahaon with pacer (16).mp4,training,Pacer target,16,15.7,15.7,usable,,14.6,participant held out,57.25,14,0.983
+video/traning/ahaon with pacer (20).mp4,training,Pacer target,20,20.2,20.2,usable,,19.5,participant held out,56.5,19,0.991
+video/traning/ahaon with pacer(24).mp4,training,Pacer target,24,23.7,23.7,usable,,22.6,participant held out,57.0,23,1.0
+video/traning/ahaon with pacer(8).mp4,training,Pacer target,8,8.2,8.2,usable,,8.0,participant held out,58.5,10,0.816
+video/traning/ahaon_20.mp4,training,Filename count,20,14.3,14.3,usable,,14.0,participant held out,55.25,13,0.955
+video/traning/Akash N With Pacer(8).mp4,training,Pacer target,8,8.2,8.2,usable,,10.0,participant held out,55.5,13,0.968
+video/traning/Akash_15.mp4,training,Filename count,15,15.9,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,15.2,participant held out,58.75,16,0.996
+video/traning/Alec with 12 pacer.mp4,training,Pacer target,12,12.2,12.2,usable,,12.0,participant held out,58.25,11,0.931
+video/traning/Alec_15.mp4,training,Filename count,15,17.6,17.6,usable,,17.2,participant held out,57.5,18,0.974
+video/traning/Allen Bobby with pacer(12).mp4,training,Pacer target,12,11.7,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,12.7,participant held out,59.0,15,0.86
+video/traning/Allen_19.mp4,training,Filename count,19,19.9,19.9,usable,,19.2,participant held out,56.75,18,0.978
+video/traning/Arnab with pacer(12).mp4,training,Pacer target,12,6.1,6.1,usable,,5.9,participant held out,71.25,10,1.0
+video/traning/Arnab_11.mp4,training,Filename count,11,10.1,,review,The two halves have different dominant rates.,11.7,participant held out,57.0,11,0.961
+video/traning/Arpith Nambiar With Pacer(8).mp4,training,Pacer target,8,9.6,,review,The breathing-frequency peak is weak. The two halves have different dominant rates. The waveform closely follows cheek brightness or head motion.,9.5,participant held out,58.0,12,1.0
+video/traning/Arpith Nambiar_14.mp4,training,Filename count,14,13.4,13.4,usable,,12.9,participant held out,58.75,14,0.996
+video/traning/Chaithra Reddy With Pacer(12).mp4,training,Pacer target,12,11.5,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,12.5,participant held out,56.75,14,1.0
+video/traning/Chaithra Reddy_19.mp4,training,Filename count,19,19.5,,review,The two halves have different dominant rates.,17.2,participant held out,57.75,16,0.983
+video/traning/Dais Jose with Pacer(12).mp4,training,Pacer target,12,11.0,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,13.1,participant held out,60.5,17,0.996
+video/traning/Dais Jose_14.mp4,training,Filename count,14,8.0,,review,Nose tracking was inconsistent. The breathing-frequency peak is weak. The two halves have different dominant rates.,12.0,participant held out,59.75,12,0.029
+video/traning/Jefferson With Pacer(8).mp4,training,Pacer target,8,8.9,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,12.7,participant held out,59.0,18,0.996
+video/traning/Jefferson_18.mp4,training,Filename count,18,11.5,,review,The breathing-frequency peak is weak. The two halves have different dominant rates. The waveform closely follows cheek brightness or head motion.,15.1,participant held out,58.5,17,0.88
+video/traning/JerinPhilp With Pacer(12).mp4,training,Pacer target,12,12.0,,review,The waveform closely follows cheek brightness or head motion.,12.0,participant held out,57.75,12,0.983
+video/traning/Jerinphilp_19.mp4,training,Filename count,19,19.0,19.0,usable,,19.2,participant held out,57.25,18,0.996
+video/traning/Judah With Pacer(8).mp4,training,Pacer target,8,8.0,,review,Nose tracking was inconsistent.,11.1,participant held out,61.5,11,0.419
+video/traning/Judah_16.mp4,training,Filename count,16,13.6,,review,Nose tracking was inconsistent. The two halves have different dominant rates. The waveform closely follows cheek brightness or head motion.,14.2,participant held out,57.5,8,0.03
+video/traning/Justin With Pacer(8).mp4,training,Pacer target,8,9.4,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,12.6,participant held out,58.25,19,0.837
+video/traning/Justin_15.mp4,training,Filename count,15,8.7,,review,Window covers fewer than three cycles at this frequency. Nose tracking was inconsistent. The breathing-frequency peak is weak. The waveform closely follows cheek brightness or head motion.,14.5,participant held out,13.25,2,0.075
+video/traning/Kongara Akhila With Pacer(12).mp4,training,Pacer target,12,8.0,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,10.7,participant held out,61.0,14,0.881
+video/traning/Kongara Akhila_14.mp4,training,Filename count,14,12.0,,review,The breathing-frequency peak is weak.,13.9,participant held out,58.5,15,0.974
+video/traning/Manisha N With Pacer(12).mp4,training,Pacer target,12,11.7,11.7,usable,,11.7,participant held out,66.25,16,0.894
+video/traning/Manisha N_22.mp4,training,Filename count,22,22.0,,review,The two halves have different dominant rates.,21.7,participant held out,57.25,19,1.0
+video/traning/Marry with pacer (12).mp4,training,Pacer target,12,11.7,11.7,usable,,12.5,participant held out,57.75,13,0.848
+video/traning/Marry with pacer (16).mp4,training,Pacer target,16,11.7,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,14.8,participant held out,56.5,17,0.996
+video/traning/Marry with pacer (20).mp4,training,Pacer target,20,19.9,,review,Nose tracking was inconsistent.,20.0,participant held out,59.5,20,0.706
+video/traning/Marry with pacer (24).mp4,training,Pacer target,24,24.1,,review,Nose tracking was inconsistent.,22.4,participant held out,56.5,22,0.164
+video/traning/Marry with pacer (8).mp4,training,Pacer target,8,16.4,,review,The breathing-frequency peak is weak. The waveform closely follows cheek brightness or head motion.,15.4,participant held out,58.5,12,0.991
+video/traning/Marry_14.mp4,training,Filename count,14,13.6,13.6,usable,,13.4,participant held out,56.5,12,0.991
+video/traning/Nibin With Pacer(8).mp4,training,Pacer target,8,8.7,,review,Nose tracking was inconsistent. The two halves have different dominant rates.,13.1,participant held out,59.5,13,0.126
+video/traning/Nibin_23.mp4,training,Filename count,23,21.3,,review,Nose tracking was inconsistent.,21.9,participant held out,58.25,17,0.558
+video/traning/Nithin Prakas With Pacer(8).mp4,training,Pacer target,8,16.9,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,14.7,participant held out,57.5,16,0.996
+video/traning/Nithin Prakas_25.mp4,training,Filename count,25,26.2,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,18.0,participant held out,57.5,18,1.0
+video/traning/Parthiv Saha With Pacer(12).mp4,training,Pacer target,12,18.5,,review,The two halves have different dominant rates.,17.9,participant held out,57.75,18,0.996
+video/traning/Parthiv Saha_14.mp4,training,Filename count,14,13.1,,review,The two halves have different dominant rates.,12.9,participant held out,57.75,16,0.996
+video/traning/Pregin Athish E With Pacer(8).mp4,training,Pacer target,8,7.7,7.7,usable,,8.8,participant held out,56.0,8,0.812
+video/traning/Pregin Athish E_15.mp4,training,Filename count,15,9.6,,review,Nose tracking was inconsistent. The waveform closely follows cheek brightness or head motion.,10.1,participant held out,58.25,9,0.129
+video/traning/Rani With Pacer(20).mp4,training,Pacer target,20,20.2,,review,The two halves have different dominant rates.,18.5,participant held out,59.25,18,1.0
+video/traning/Rani_16.mp4,training,Filename count,16,17.3,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,16.4,participant held out,58.0,15,0.991
+video/traning/Rehyan With Pacer(12).mp4,training,Pacer target,12,12.0,12.0,usable,,12.2,participant held out,56.75,13,0.996
+video/traning/Rehyan_20.mp4,training,Filename count,20,24.1,,review,The breathing-frequency peak is weak.,22.1,participant held out,58.5,18,0.996
+video/traning/Ryan Bennet With Pacer(12).mp4,training,Pacer target,12,12.4,,review,The breathing-frequency peak is weak.,10.9,participant held out,60.5,13,1.0
+video/traning/Ryan Bennet_15.mp4,training,Filename count,15,15.0,,review,The breathing-frequency peak is weak. The two halves have different dominant rates. The waveform closely follows cheek brightness or head motion.,13.8,participant held out,58.0,13,1.0
+video/traning/Sam Clintfood With Pacer(8).mp4,training,Pacer target,8,7.5,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,10.1,participant held out,59.0,18,0.996
+video/traning/Sam Clintfood_13.mp4,training,Filename count,13,15.2,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,13.4,participant held out,57.5,16,0.939
+video/traning/Sathish(faculty) With Pacer(12).mp4,training,Pacer target,12,12.0,12.0,usable,,12.2,participant held out,59.5,12,1.0
+video/traning/Sathish(Faculty)_22.mp4,training,Filename count,22,18.8,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,18.8,participant held out,57.25,20,0.996
+video/traning/Sharbin with pacer(12).mp4,training,Pacer target,12,12.0,,review,Nose tracking was inconsistent.,15.2,participant held out,59.0,11,0.051
+video/traning/Sharbin with pacer(16).mp4,training,Pacer target,16,16.2,,review,Nose tracking was inconsistent.,17.9,participant held out,57.5,15,0.452
+video/traning/Sharbin with pacer(20).mp4,training,Pacer target,20,19.5,,review,Nose tracking was inconsistent. The breathing-frequency peak is weak. The two halves have different dominant rates.,17.6,participant held out,91.0,22,0.091
+video/traning/Sharbin with pacer(24).mp4,training,Pacer target,24,24.1,,review,Nose tracking was inconsistent.,23.5,participant held out,56.75,20,0.731
+video/traning/Sharbin with pacer(8).mp4,training,Pacer target,8,8.2,,review,Nose tracking was inconsistent.,12.3,participant held out,56.75,12,0.141
+video/traning/Sharbin_22 .mp4,training,Filename count,22,22.0,,review,Nose tracking was inconsistent. The breathing-frequency peak is weak. The two halves have different dominant rates.,23.5,participant held out,55.75,17,0.444
+video/traning/Sree Harip With Pacer(12).mp4,training,Pacer target,12,10.5,,review,The breathing-frequency peak is weak.,12.0,participant held out,57.75,17,0.996
+video/traning/Sree Harip_13.mp4,training,Filename count,13,13.8,,review,The two halves have different dominant rates. The waveform closely follows cheek brightness or head motion.,13.2,participant held out,59.0,12,0.992
+video/traning/Surandra Kumar S_14.mp4,training,Filename count,14,9.8,,review,Nose tracking was inconsistent. The breathing-frequency peak is weak. The two halves have different dominant rates. The waveform closely follows cheek brightness or head motion.,14.5,participant held out,58.75,15,0.366
+video/traning/Surendra Kumar S with Pacer(12).mp4,training,Pacer target,12,12.2,12.2,usable,,12.1,participant held out,66.25,14,0.989
+video/traning/Suriya With Pacer(8).mp4,training,Pacer target,8,8.0,,review,Nose tracking was inconsistent.,10.8,participant held out,58.0,10,0.526
+video/traning/Suriya_20.mp4,training,Filename count,20,11.5,,review,Nose tracking was inconsistent. The breathing-frequency peak is weak. The two halves have different dominant rates.,14.6,participant held out,58.75,17,0.732
+video/test/FLIR_20261126_023122.mp4,test,,,7.5,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,9.9,trained on all training clips,57.0,16,0.982
+video/test/FLIR_20261126_023318.mp4,test,,,8.0,,review,Nose tracking was inconsistent. The breathing-frequency peak is weak. The two halves have different dominant rates.,12.7,trained on all training clips,57.75,9,0.394
+video/test/FLIR_20261126_023608.mp4,test,,,9.1,,review,Nose tracking was inconsistent. The breathing-frequency peak is weak. The two halves have different dominant rates. The waveform closely follows cheek brightness or head motion.,11.4,trained on all training clips,57.5,15,0.548
+video/test/FLIR_20261126_023756.mp4,test,,,8.4,,review,Nose tracking was inconsistent. The two halves have different dominant rates. The waveform closely follows cheek brightness or head motion.,14.4,trained on all training clips,60.25,14,0.373
+video/test/FLIR_20261126_024105.mp4,test,,,19.2,,review,The two halves have different dominant rates.,17.6,trained on all training clips,59.25,15,0.983
+video/test/FLIR_20261126_024252.mp4,test,,,19.7,,review,The breathing-frequency peak is weak. The two halves have different dominant rates. The waveform closely follows cheek brightness or head motion.,17.5,trained on all training clips,59.75,13,0.992
+video/test/FLIR_20261126_024459.mp4,test,,,11.0,,review,The breathing-frequency peak is weak. The two halves have different dominant rates. The waveform closely follows cheek brightness or head motion.,18.2,trained on all training clips,58.25,18,0.845
+video/test/FLIR_20261126_024637.mp4,test,,,6.8,,review,Nose tracking was inconsistent. The breathing-frequency peak is weak. The two halves have different dominant rates.,10.7,trained on all training clips,58.75,14,0.719
+video/test/FLIR_20261126_024840.mp4,test,,,18.0,,review,The two halves have different dominant rates.,16.9,trained on all training clips,57.5,14,0.996
+video/test/FLIR_20261126_025056.mp4,test,,,19.9,19.9,usable,,19.2,trained on all training clips,61.5,19,0.947
+video/test/FLIR_20261126_025338.mp4,test,,,7.7,,review,Nose tracking was inconsistent. The breathing-frequency peak is weak. The waveform closely follows cheek brightness or head motion.,10.8,trained on all training clips,57.25,16,0.428
+video/test/FLIR_20261126_025521.mp4,test,,,19.9,,review,The waveform closely follows cheek brightness or head motion.,18.5,trained on all training clips,63.0,18,0.94
+video/test/FLIR_20261126_025959.mp4,test,,,21.8,21.8,usable,,20.0,trained on all training clips,57.5,20,0.996
+video/test/FLIR_20261126_030213.mp4,test,,,16.9,,review,The breathing-frequency peak is weak. The waveform closely follows cheek brightness or head motion.,18.2,trained on all training clips,58.75,17,0.991
+video/test/FLIR_20261126_030455.mp4,test,,,6.3,,review,Nose tracking was inconsistent. The breathing-frequency peak is weak. The two halves have different dominant rates.,12.7,trained on all training clips,57.0,11,0.013
+video/test/FLIR_20261126_030630.mp4,test,,,20.2,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,19.0,trained on all training clips,57.75,19,0.961
+video/test/FLIR_20261126_030845.mp4,test,,,12.0,,review,Nose tracking was inconsistent. The breathing-frequency peak is weak.,15.0,trained on all training clips,56.75,12,0.018
+video/test/FLIR_20261126_031010.mp4,test,,,19.9,,review,The waveform closely follows cheek brightness or head motion.,19.2,trained on all training clips,60.75,18,0.975
+video/test/FLIR_20261126_031225.mp4,test,,,11.7,,review,The two halves have different dominant rates. The waveform closely follows cheek brightness or head motion.,12.1,trained on all training clips,58.0,12,0.996
+video/test/FLIR_20261126_031439.mp4,test,,,8.0,,review,The two halves have different dominant rates. The waveform closely follows cheek brightness or head motion.,10.2,trained on all training clips,59.0,12,0.992
+video/test/FLIR_20261214_021944.mp4,test,,,8.7,,review,Nose tracking was inconsistent. The waveform closely follows cheek brightness or head motion.,11.1,trained on all training clips,57.5,11,0.396
+video/test/FLIR_20261214_022150.mp4,test,,,20.2,,review,Nose tracking was inconsistent. The two halves have different dominant rates.,20.3,trained on all training clips,58.75,18,0.447
+video/test/FLIR_20261214_022406.mp4,test,,,24.4,,review,The two halves have different dominant rates.,23.5,trained on all training clips,58.75,20,0.936
+video/test/FLIR_20261214_022613.mp4,test,,,20.9,20.9,usable,,19.9,trained on all training clips,58.0,19,0.983
+video/test/FLIR_20261214_022753.mp4,test,,,8.4,,review,The two halves have different dominant rates. The waveform closely follows cheek brightness or head motion.,8.6,trained on all training clips,57.75,5,0.935
+video/test/FLIR_20261214_022938.mp4,test,,,12.9,12.9,usable,,12.3,trained on all training clips,57.5,14,0.987
+video/test/FLIR_20261214_023126.mp4,test,,,7.5,,review,The breathing-frequency peak is weak. The two halves have different dominant rates. The waveform closely follows cheek brightness or head motion.,8.9,trained on all training clips,58.25,8,1.0
+video/test/FLIR_20261214_023321.mp4,test,,,8.4,,review,The breathing-frequency peak is weak. The waveform closely follows cheek brightness or head motion.,12.2,trained on all training clips,57.75,14,0.961
+video/test/FLIR_20261214_023505.mp4,test,,,19.9,,review,The waveform closely follows cheek brightness or head motion.,18.2,trained on all training clips,59.25,17,0.983
+video/test/FLIR_20261214_023703.mp4,test,,,11.7,,review,Nose tracking was inconsistent. The breathing-frequency peak is weak. The two halves have different dominant rates. The waveform closely follows cheek brightness or head motion.,13.9,trained on all training clips,59.0,15,0.602
+video/test/FLIR_20261214_023859.mp4,test,,,6.6,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,13.4,trained on all training clips,60.0,16,1.0
+video/test/FLIR_20261214_024043.mp4,test,,,7.7,,review,Nose tracking was inconsistent. The two halves have different dominant rates.,14.3,trained on all training clips,58.5,18,0.368
+video/test/FLIR_20261214_024244.mp4,test,,,24.6,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,22.0,trained on all training clips,59.25,21,0.987
+video/test/FLIR_20261214_024424.mp4,test,,,12.7,,review,The breathing-frequency peak is weak. The two halves have different dominant rates.,12.9,trained on all training clips,58.0,16,0.996
+video/test/FLIR_20261214_024611.mp4,test,,,8.4,,review,Nose tracking was inconsistent. The breathing-frequency peak is weak.,14.3,trained on all training clips,58.0,16,0.276
+video/test/FLIR_20261214_024804.mp4,test,,,19.5,19.5,usable,,19.2,trained on all training clips,39.25,12,0.994
+video/test/FLIR_20261214_025104.mp4,test,,,16.4,,review,Nose tracking was inconsistent.,18.5,trained on all training clips,57.25,15,0.31
+video/test/FLIR_20261214_025241.mp4,test,,,17.1,17.1,usable,,15.9,trained on all training clips,59.0,17,0.97
+video/test/FLIR_20261214_025547.mp4,test,,,18.5,,review,Nose tracking was inconsistent. The breathing-frequency peak is weak. The two halves have different dominant rates.,17.7,trained on all training clips,60.5,19,0.165
+video/test/FLIR_20261214_025937.mp4,test,,,23.9,,review,The two halves have different dominant rates.,21.3,trained on all training clips,58.0,17,1.0

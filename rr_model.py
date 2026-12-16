@@ -24,7 +24,7 @@ import sys
 
 import numpy as np
 
-from respiratory_rate import estimate_respiratory_rate
+from respiratory_rate import estimate_legacy_respiratory_rate
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATASET_DIR = os.path.join(BASE_DIR, "Thermal Videos")
@@ -124,7 +124,7 @@ def features_from_rr_result(rr):
 
 def extract_features(video_path):
     """Run the RR signal pipeline on a video and return (features, signal, rr_result)."""
-    rr = estimate_respiratory_rate(video_path, debug=True)
+    rr = estimate_legacy_respiratory_rate(video_path, debug=True)
     feats, sig = features_from_rr_result(rr)
     return feats, sig, rr
 

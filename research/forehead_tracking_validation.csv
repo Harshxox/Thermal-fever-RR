@@ -1,0 +1,13 @@
+recording,frame_index,manual_x_in_144,manual_y_in_192,tracked_x_in_144,tracked_y_in_192,center_difference_pixels
+video/test/FLIR_20261126_023122.mp4,256,75,75,75.68,77.26,2.36
+video/test/FLIR_20261126_024252.mp4,268,90,77,89.67,73.81,3.21
+video/test/FLIR_20261126_025056.mp4,274,75,64,,,
+video/test/FLIR_20261126_030455.mp4,257,93,48,,,
+video/test/FLIR_20261214_021944.mp4,258,74,46,,,
+video/test/FLIR_20261214_022938.mp4,258,75,73,74.52,75.34,2.39
+video/test/FLIR_20261214_024043.mp4,262,55,87,55.52,89.5,2.55
+video/test/FLIR_20261214_025241.mp4,264,81,86,84.4,86.21,3.4
+video/traning/Abhishek with pacer(12).mp4,113,67,34,64.0,33.79,3.01
+video/traning/Allen Bobby with pacer(12).mp4,271,71,69,72.8,68.55,1.86
+video/traning/Dais Jose_14.mp4,268,70,78,,,
+video/traning/Manisha N With Pacer(12).mp4,296,54,97,54.14,97.27,0.31
