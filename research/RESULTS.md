@@ -18,16 +18,48 @@ Mean absolute difference is expressed in breaths/min. Coverage differences matte
 | Nasal brightness, time between peaks | 2.853 | 2.354 | 3.164 | 73/74 |
 | Nasal brightness, strongest frequency | **1.828** | 2.859 | **1.164** | 74/74 |
 | Ridge regression, participant held out | 2.025 | **2.072** | 1.995 | 74/74 |
+| Ordinary linear regression, participant held out | 2.023 | 2.212 | 1.901 | 74/74 |
+| Neural network with two hidden layers, participant held out | 2.317 | 2.226 | 2.375 | 74/74 |
+| Waveform 1D CNN, participant held out | 3.300 | 3.312 | 3.292 | 74/74 |
 | Nose minus cheeks, strongest frequency | 2.384 | 2.959 | 2.013 | 74/74 |
 | Nose minus cheeks, after signal checks | 1.145 | 1.545 | 0.745 | 22/74 |
 
 The plain nasal spectrum also achieved 1.15 on the same 22 accepted clips. Most of the improvement in the last row came from selecting easier recordings. **All 14 clips targeting 8 breaths/min were rejected**, even though some had a clear nasal frequency near 8. A failed check means the output needs review. It cannot distinguish slow breathing, motion, poor tracking, and a weak thermal signal on its own.
+
+### Learning how much to trust the nasal spectrum
+
+The constant blend combines the nasal spectrum and ridge predictions. The weight is learned by minimizing mean absolute error. Each outer fold holds out an entire participant group. Inside the remaining groups a second participant-held-out evaluation supplies ridge predictions for learning the weight. Ridge is then refitted on the outer training data. Neither model uses the participant name, pacing instruction or target rate as an input. The analysis uses the existing manually initialized nasal regions.
+
+| Method | All 74 clips | 29 natural | 45 paced | Within 2 breaths/min |
+|---|---:|---:|---:|---:|
+| Learned constant blend | 1.814 | 2.640 | 1.282 | 56/74 |
+| Nasal spectrum | 1.828 | 2.859 | 1.164 | 55/74 |
+| Learned adaptive blend | 1.910 | 2.847 | 1.306 | 54/74 |
+| Ridge | 2.025 | 2.072 | 1.995 | 48/74 |
+
+The learned constant blend had the lowest overall mean absolute difference among the seven methods evaluated on all 74 clips. On the full training set it assigned 80.5% weight to the nasal spectrum and 19.5% to ridge. The adaptive variant learned two weights based on disagreement among frequency and peak estimates. It gave a larger overall difference. The smallest overall error on paced breathing came from the spectrum alone, and ridge gave the smallest on natural breathing.
+
+The constant blend's advantage over the spectrum was 0.014 breaths/min. A descriptive 95% paired bootstrap interval for blend minus spectrum was −0.132 to +0.108, resampling participant groups 10,000 times with their held-out predictions fixed. Both directions of change are plausible. These are exploratory comparisons on development data already used to guide method choices. The 40 timestamped recordings have candidate predictions ready for independent timed-count validation. Run `python research/compare_breathing_blends.py` to reproduce the analysis and rescore any matched counts. [Comparison figure](breathing_blend_comparison.png) · [Scores and intervals](breathing_blend_comparison.csv) · [Per-clip results and learned weights](breathing_blend_predictions.csv)
+
+### Why compare ordinary regression, ridge and a neural network?
+
+Several inputs summarize the same breathing cycles. For example, the nasal spectral rate and the nose-minus-cheek spectral rate have a Pearson correlation of 0.84 across the 74 training clips. Ordinary least squares freely fits a weight for each input. Ridge penalizes large weights, which can reduce sensitivity to overlapping inputs. Here their overall errors were almost identical. Ridge gave a smaller mean difference on the 29 natural-breathing clips and ordinary regression gave a smaller one on the 45 paced clips.
+
+All three models used the same nine clip-level features and the same 29 participant-held-out folds. Each fold fitted its own median imputation and scaling on training participants. Ridge retained its existing penalty of 10. The neural network used two hidden layers of eight and four units, tanh activations, a weight penalty of 1, L-BFGS and a target standardized inside each training fold. The primary seed was 42. Across seeds 42, 7 and 21 its overall mean absolute differences were 2.317, 2.579 and 2.327 breaths/min. This tests whether a nonlinear model improves predictions from the existing features. Learning from the full nasal waveform is a separate experiment. [Held-out predictions by clip](breathing_model_predictions.csv) · [Training script](compare_estimators.py)
 
 For each clip, I manually marked the area immediately below the nose at about 1.9 seconds, in shuffled file order and without the rate labels on screen. An image-template tracker followed that region. FFmpeg resampled the original presentation timestamps to 4 Hz for breathing analysis. I compared timing between peaks with the dominant frequency in a 0.10–0.50 Hz band. A further method subtracts the adjacent cheeks and combines the three displayed color channels using their first principal component. These are assisted measurements with an approximate initial region.
 
 The quality checks require at least 25 seconds of usable analysis window, sufficient tracking, a concentrated spectral peak, agreement with peak timing and both halves, and low correlation with tracked motion and cheek brightness. These thresholds are experimental. For the machine-learning comparison, one of 29 inferred participant groups was held out at a time. The model used image-derived features only. The other rows quantify fixed signal methods. All method comparisons are exploratory because the training results also informed the recommendation.
 
 ## Test outputs
+
+### CNN trained on the nasal waveform
+
+The CNN reads the filtered nasal brightness samples in their original order at 4 Hz. It uses the same reviewed nose coordinates and analyzed interval as the spectrum baseline. Each clip is centered and scaled using its own waveform. Two learned convolutions (8 and 4 channels, kernels of 15 and 9 samples, second dilation 2), ReLU activations, masked temporal mean pooling and a linear output give 425 trainable parameters. Padding contributes nothing to the temporal mean. Each clip contributes one loss term. The target is standardized within each training fold. The fixed run used seed 42, 100 full-batch Adam steps at 0.005 and the same inferred participant groups as ridge.
+
+The CNN had a larger mean absolute difference than ridge in both natural and paced breathing. It predicted an average of 12.37 breaths/min for the 14 clips paced at 8, and 15.31 for the four clips paced at 24. This result concerns one small CNN and one training configuration. The saved experimental model uses all 74 labeled videos. Its outputs on the 40 timestamped test files are candidates for comparison with independent counts. At the time of the experiment the worksheet had zero matched counts. [Per-clip predictions and references](waveform_cnn_predictions.csv)
+
+### Nose-minus-cheek and dashboard estimates
 
 The dashboard's nasal-brightness estimator accepted 6/40 test clips and 22/74 training clips with saved nose positions. The 14 test clips discussed below passed the separate nose-minus-cheek experiment. The dashboard reports coverage from the deployed estimator's [batch results](breathing_results.csv). Independent count comparisons use the [timed count worksheet](timed_breath_counts.csv).
 

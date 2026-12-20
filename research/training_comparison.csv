@@ -1,18 +1,24 @@
 filename_reference_group,method,analyzable,total,coverage,mae_br_min,bias_br_min,within_2_br_min_fraction
 all,training-fold median,74,74,1.0,4.095,-0.716,0.5
 all,subject-held-out ridge,74,74,1.0,2.025,-0.057,0.649
+all,subject-held-out ordinary linear regression,74,74,1.0,2.023,-0.044,0.649
+all,subject-held-out two-layer MLP,74,74,1.0,2.317,-0.002,0.554
 all,nasal luminance peak interval,73,74,0.986,2.853,1.177,0.548
 all,nasal luminance spectrum,74,74,1.0,1.828,-0.596,0.743
 all,nasal-minus-cheek spectrum,74,74,1.0,2.384,-1.116,0.689
 all,nasal-minus-cheek spectrum with quality checks,22,74,0.297,1.145,0.391,0.818
 normal breathing filename,training-fold median,29,29,1.0,3.621,-3.276,0.517
 normal breathing filename,subject-held-out ridge,29,29,1.0,2.072,-1.488,0.655
+normal breathing filename,subject-held-out ordinary linear regression,29,29,1.0,2.212,-1.56,0.586
+normal breathing filename,subject-held-out two-layer MLP,29,29,1.0,2.226,-1.353,0.586
 normal breathing filename,nasal luminance peak interval,28,29,0.966,2.354,-0.839,0.607
 normal breathing filename,nasal luminance spectrum,29,29,1.0,2.859,-1.859,0.552
 normal breathing filename,nasal-minus-cheek spectrum,29,29,1.0,2.959,-1.848,0.621
 normal breathing filename,nasal-minus-cheek spectrum with quality checks,11,29,0.379,1.545,0.255,0.727
 pacer target,training-fold median,45,45,1.0,4.4,0.933,0.489
 pacer target,subject-held-out ridge,45,45,1.0,1.995,0.866,0.644
+pacer target,subject-held-out ordinary linear regression,45,45,1.0,1.901,0.934,0.689
+pacer target,subject-held-out two-layer MLP,45,45,1.0,2.375,0.87,0.533
 pacer target,nasal luminance peak interval,45,45,1.0,3.164,2.431,0.511
 pacer target,nasal luminance spectrum,45,45,1.0,1.164,0.218,0.867
 pacer target,nasal-minus-cheek spectrum,45,45,1.0,2.013,-0.644,0.733

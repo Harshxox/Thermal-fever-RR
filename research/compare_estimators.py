@@ -8,10 +8,12 @@ from tempfile import NamedTemporaryFile
 
 import numpy as np
 import pandas as pd
+from sklearn.compose import TransformedTargetRegressor
 from sklearn.dummy import DummyRegressor
 from sklearn.impute import SimpleImputer
-from sklearn.linear_model import Ridge
+from sklearn.linear_model import LinearRegression, Ridge
 from sklearn.model_selection import LeaveOneGroupOut, cross_val_predict
+from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -44,13 +46,30 @@ def main():
     groups = data["video"].map(participant)
     x, y = data[FEATURES], data["filename_reference"]
     folds = list(LeaveOneGroupOut().split(x, y, groups))
-    linear = make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), Ridge(alpha=10))
-    data["ridge"] = cross_val_predict(linear, x, y, cv=folds)
+    def pipeline(estimator):
+        return make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), estimator)
+
+    ridge = pipeline(Ridge(alpha=10))
+    data["ridge"] = cross_val_predict(ridge, x, y, cv=folds)
+    data["ols"] = cross_val_predict(pipeline(LinearRegression()), x, y, cv=folds)
+    # Fix the architecture and primary seed before scoring. Extra seeds check
+    # sensitivity to initialization without selecting a winner on held-out data.
+    for seed in (42, 7, 21):
+        network = MLPRegressor(hidden_layer_sizes=(8, 4), activation="tanh", solver="lbfgs",
+                               alpha=1.0, max_iter=2000, random_state=seed)
+        estimator = TransformedTargetRegressor(regressor=pipeline(network), transformer=StandardScaler())
+        data[f"mlp_seed_{seed}"] = cross_val_predict(estimator, x, y, cv=folds)
+    data["participant_group"] = groups
+    data[["video", "participant_group", "reference_type", "filename_reference", "ols", "ridge",
+          "mlp_seed_42", "mlp_seed_7", "mlp_seed_21"]].to_csv(
+        HERE / "breathing_model_predictions.csv", index=False, float_format="%.6f")
     data["median_baseline"] = cross_val_predict(DummyRegressor(strategy="median"), x, y, cv=folds)
     results = []
     for kind, subset in [("all", data), *data.groupby("reference_type")]:
         for name, column in [
             ("training-fold median", "median_baseline"), ("subject-held-out ridge", "ridge"),
+            ("subject-held-out ordinary linear regression", "ols"),
+            ("subject-held-out two-layer MLP", "mlp_seed_42"),
             ("nasal luminance peak interval", "nasal_mean_peak_interval_br_min"),
             ("nasal luminance spectrum", "nasal_mean_spectral_br_min"),
             ("nasal-minus-cheek spectrum", "contrast_spectral_candidate_br_min"),
@@ -65,11 +84,11 @@ def main():
     scores = pd.DataFrame(results).round(3)
     scores.to_csv(HERE / "training_comparison.csv", index=False)
     model = {"features": FEATURES, "n_videos": len(y), "n_participants": groups.nunique(),
-             "full": portable_fit(linear, x, y), "held_out": {},
+             "full": portable_fit(ridge, x, y), "held_out": {},
              "training_groups": dict(zip(data["video"], groups)),
              "metrics": scores.to_dict(orient="records")}
     for train, test in folds:
-        model["held_out"][groups.iloc[test[0]]] = portable_fit(linear, x.iloc[train], y.iloc[train])
+        model["held_out"][groups.iloc[test[0]]] = portable_fit(ridge, x.iloc[train], y.iloc[train])
     target = HERE.parent / "models" / "breathing_ridge.json"
     target.parent.mkdir(exist_ok=True)
     with NamedTemporaryFile("w", dir=target.parent, delete=False, encoding="utf-8") as f:

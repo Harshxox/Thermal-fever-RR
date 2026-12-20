@@ -597,12 +597,14 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}th,td{padd
             body.replaceChildren();
             const note = document.getElementById('metricsNote');
             if (!modelMetrics) { note.textContent = 'Training comparison unavailable.'; return; }
-            for (const [key, label] of [['nasal luminance spectrum','Nasal spectrum'],['subject-held-out ridge','Ridge']]) {
+            for (const [key, label] of [['nasal luminance spectrum','Nasal spectrum'],
+                    ['subject-held-out ordinary linear regression','Linear regression'],
+                    ['subject-held-out ridge','Ridge'],['subject-held-out two-layer MLP','Neural network (2 hidden layers)']]) {
                 const rows = modelMetrics.metrics.filter(r => r.method === key);
                 tableRow(body, [label, ...['all','pacer target','normal breathing filename'].map(group =>
                     rows.find(r => r.filename_reference_group === group)?.mae_br_min?.toFixed(2) ?? '\u2014')]);
             }
-            note.textContent = `Mean absolute difference in breaths/min from filename counts and pacer targets. ${modelMetrics.n_videos} training clips, ${modelMetrics.n_participants} participant groups. Ridge uses participant-held-out predictions.`;
+            note.textContent = `Mean absolute difference in breaths/min from filename counts and pacer targets. Lower is better. Each trained model predicts one held-out participant group at a time across ${modelMetrics.n_videos} clips and ${modelMetrics.n_participants} groups.`;
         }
 
         function drawRRChart(sig) {

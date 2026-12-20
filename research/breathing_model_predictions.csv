@@ -1,0 +1,75 @@
+video,participant_group,reference_type,filename_reference,ols,ridge,mlp_seed_42,mlp_seed_7,mlp_seed_21
+video/traning/Abhishek with pacer(12).mp4,abhishek,pacer target,12.000000,11.308916,11.437969,12.502083,12.835897,12.878965
+video/traning/Abhishek with pacer(16).mp4,abhishek,pacer target,16.000000,13.406502,13.017095,12.046639,12.511260,12.656364
+video/traning/Abhishek with pacer(20).mp4,abhishek,pacer target,20.000000,21.795591,21.354170,23.883892,24.420996,25.024977
+video/traning/Abhishek with pacer(24).mp4,abhishek,pacer target,24.000000,22.984390,22.756814,23.071438,22.603330,22.781341
+video/traning/Abhishek with pacer(8).mp4,abhishek,pacer target,8.000000,11.300954,11.533013,10.230793,12.335303,11.307863
+video/traning/Abhishek_24.mp4,abhishek,normal breathing filename,24.000000,12.772297,13.274103,14.619408,13.321014,17.706490
+video/traning/ahaon with pacer (12).mp4,ahaon,pacer target,12.000000,10.768128,10.891280,10.439623,10.424600,10.440370
+video/traning/ahaon with pacer (16).mp4,ahaon,pacer target,16.000000,14.557936,14.587768,13.207644,13.212512,13.201124
+video/traning/ahaon with pacer (20).mp4,ahaon,pacer target,20.000000,19.687072,19.473301,20.526589,20.531742,20.527778
+video/traning/ahaon with pacer(24).mp4,ahaon,pacer target,24.000000,22.836678,22.603936,22.459467,22.475889,22.467765
+video/traning/ahaon with pacer(8).mp4,ahaon,pacer target,8.000000,7.752432,7.998452,11.652492,11.651462,11.609647
+video/traning/ahaon_20.mp4,ahaon,normal breathing filename,20.000000,14.076623,14.024130,14.467909,14.463548,14.408161
+video/traning/Akash N With Pacer(8).mp4,akash,pacer target,8.000000,9.352762,10.012781,8.189042,8.169352,8.081734
+video/traning/Akash_15.mp4,akash,normal breathing filename,15.000000,15.076772,15.160804,16.343589,16.344726,16.298935
+video/traning/Alec with 12 pacer.mp4,alec,pacer target,12.000000,12.032469,12.036812,12.615901,12.738008,12.799638
+video/traning/Alec_15.mp4,alec,normal breathing filename,15.000000,17.279207,17.211265,16.434808,16.688077,16.488467
+video/traning/Allen Bobby with pacer(12).mp4,allen,pacer target,12.000000,12.938926,12.725451,11.172847,10.364676,11.178964
+video/traning/Allen_19.mp4,allen,normal breathing filename,19.000000,19.312280,19.182710,18.574556,18.407958,18.573223
+video/traning/Arnab with pacer(12).mp4,arnab,pacer target,12.000000,5.417438,5.933866,7.285232,5.246486,6.958065
+video/traning/Arnab_11.mp4,arnab,normal breathing filename,11.000000,11.790286,11.684015,11.955273,11.823467,11.904235
+video/traning/Arpith Nambiar With Pacer(8).mp4,arpith,pacer target,8.000000,9.607233,9.549904,9.360129,10.011122,9.323495
+video/traning/Arpith Nambiar_14.mp4,arpith,normal breathing filename,14.000000,12.778946,12.874874,12.991948,12.909908,13.021876
+video/traning/Chaithra Reddy With Pacer(12).mp4,chaithra,pacer target,12.000000,12.204488,12.528516,11.150786,10.952113,11.132441
+video/traning/Chaithra Reddy_19.mp4,chaithra,normal breathing filename,19.000000,16.903801,17.150005,13.451934,12.617770,13.518730
+video/traning/Dais Jose with Pacer(12).mp4,dais,pacer target,12.000000,12.567715,13.081214,11.690266,11.699504,11.581818
+video/traning/Dais Jose_14.mp4,dais,normal breathing filename,14.000000,11.942708,11.984219,9.382232,9.387705,9.980681
+video/traning/Jefferson With Pacer(8).mp4,jefferson,pacer target,8.000000,12.459119,12.657164,11.514397,11.328483,11.708296
+video/traning/Jefferson_18.mp4,jefferson,normal breathing filename,18.000000,12.664637,15.129002,15.818126,14.044290,14.207923
+video/traning/JerinPhilp With Pacer(12).mp4,jerinphilp,pacer target,12.000000,11.973178,11.957328,11.769259,13.707408,11.883918
+video/traning/Jerinphilp_19.mp4,jerinphilp,normal breathing filename,19.000000,19.413190,19.155397,19.355500,20.131018,19.683689
+video/traning/Judah With Pacer(8).mp4,judah,pacer target,8.000000,11.506216,11.089292,10.058601,9.736147,9.626285
+video/traning/Judah_16.mp4,judah,normal breathing filename,16.000000,14.574171,14.239442,16.513556,14.739620,16.140990
+video/traning/Justin With Pacer(8).mp4,justin,pacer target,8.000000,11.194004,12.614704,15.063329,15.037449,15.043468
+video/traning/Justin_15.mp4,justin,normal breathing filename,15.000000,14.805259,14.470545,17.691933,17.647909,17.622608
+video/traning/Kongara Akhila With Pacer(12).mp4,kongara,pacer target,12.000000,10.318972,10.687677,7.989354,8.261151,8.298853
+video/traning/Kongara Akhila_14.mp4,kongara,normal breathing filename,14.000000,13.493761,13.896299,13.100848,14.289459,12.957812
+video/traning/Manisha N With Pacer(12).mp4,manisha,pacer target,12.000000,11.451470,11.714005,10.209309,10.090517,9.306300
+video/traning/Manisha N_22.mp4,manisha,normal breathing filename,22.000000,22.049699,21.726023,21.596075,21.313033,22.745789
+video/traning/Marry with pacer (12).mp4,marry,pacer target,12.000000,12.473829,12.490688,11.266407,11.254466,11.261394
+video/traning/Marry with pacer (16).mp4,marry,pacer target,16.000000,15.898246,14.809863,15.620851,15.487593,15.551372
+video/traning/Marry with pacer (20).mp4,marry,pacer target,20.000000,20.223928,19.980210,20.203545,20.154203,20.156351
+video/traning/Marry with pacer (24).mp4,marry,pacer target,24.000000,24.248299,22.438162,21.633810,21.641001,21.631911
+video/traning/Marry with pacer (8).mp4,marry,pacer target,8.000000,15.798288,15.376536,15.286542,15.232279,15.250002
+video/traning/Marry_14.mp4,marry,normal breathing filename,14.000000,13.364414,13.443149,12.477459,12.482428,12.487946
+video/traning/Nibin With Pacer(8).mp4,nibin,pacer target,8.000000,13.161749,13.093825,10.919285,11.164018,10.927613
+video/traning/Nibin_23.mp4,nibin,normal breathing filename,23.000000,22.430947,21.922935,21.600610,21.674409,21.594183
+video/traning/Nithin Prakas With Pacer(8).mp4,nithin,pacer target,8.000000,14.845708,14.668062,16.416885,17.660180,17.344223
+video/traning/Nithin Prakas_25.mp4,nithin,normal breathing filename,25.000000,19.220473,17.972420,20.850401,19.328445,20.624201
+video/traning/Parthiv Saha With Pacer(12).mp4,parthiv,pacer target,12.000000,17.874542,17.858733,19.485901,19.846880,19.577786
+video/traning/Parthiv Saha_14.mp4,parthiv,normal breathing filename,14.000000,12.363833,12.928813,12.105570,11.912584,12.465750
+video/traning/Pregin Athish E With Pacer(8).mp4,pregin,pacer target,8.000000,8.745742,8.773691,10.420673,10.437573,10.432501
+video/traning/Pregin Athish E_15.mp4,pregin,normal breathing filename,15.000000,10.065535,10.136993,15.277147,15.347737,15.339018
+video/traning/Rani With Pacer(20).mp4,rani,pacer target,20.000000,18.033994,18.454999,18.177533,18.178921,17.892376
+video/traning/Rani_16.mp4,rani,normal breathing filename,16.000000,16.239740,16.375668,15.319222,15.277199,16.004557
+video/traning/Rehyan With Pacer(12).mp4,rehyan,pacer target,12.000000,12.021986,12.233607,13.686937,13.665699,13.671014
+video/traning/Rehyan_20.mp4,rehyan,normal breathing filename,20.000000,22.395795,22.060507,22.948771,22.934264,22.915049
+video/traning/Ryan Bennet With Pacer(12).mp4,ryan,pacer target,12.000000,11.014458,10.852316,9.422224,9.976486,8.424608
+video/traning/Ryan Bennet_15.mp4,ryan,normal breathing filename,15.000000,13.355088,13.823393,12.430108,10.764630,10.700581
+video/traning/Sam Clintfood With Pacer(8).mp4,sam,pacer target,8.000000,9.330664,10.061855,11.320403,11.322183,11.953922
+video/traning/Sam Clintfood_13.mp4,sam,normal breathing filename,13.000000,13.351670,13.433206,12.994830,12.998799,11.986812
+video/traning/Sathish(faculty) With Pacer(12).mp4,sathish,pacer target,12.000000,12.164969,12.201673,11.816096,12.509400,11.814856
+video/traning/Sathish(Faculty)_22.mp4,sathish,normal breathing filename,22.000000,18.468976,18.753962,19.859577,20.429332,19.846958
+video/traning/Sharbin with pacer(12).mp4,sharbin,pacer target,12.000000,15.901595,15.208977,14.631122,14.609070,11.481000
+video/traning/Sharbin with pacer(16).mp4,sharbin,pacer target,16.000000,18.553708,17.907442,21.594001,21.551320,17.572923
+video/traning/Sharbin with pacer(20).mp4,sharbin,pacer target,20.000000,19.658705,17.566122,22.518059,22.448086,22.038711
+video/traning/Sharbin with pacer(24).mp4,sharbin,pacer target,24.000000,23.922024,23.452788,22.907602,22.911431,24.388388
+video/traning/Sharbin with pacer(8).mp4,sharbin,pacer target,8.000000,12.606326,12.319775,8.350770,8.410217,9.104829
+video/traning/Sharbin_22 .mp4,sharbin,normal breathing filename,22.000000,24.420465,23.546332,23.050636,23.032640,23.883213
+video/traning/Sree Harip With Pacer(12).mp4,sree,pacer target,12.000000,11.252492,11.988780,10.788477,10.322256,10.842564
+video/traning/Sree Harip_13.mp4,sree,normal breathing filename,13.000000,13.118764,13.195502,14.089009,14.166388,14.102514
+video/traning/Surandra Kumar S_14.mp4,surendra,normal breathing filename,14.000000,13.685212,14.465553,10.982057,10.239416,11.083533
+video/traning/Surendra Kumar S with Pacer(12).mp4,surendra,pacer target,12.000000,12.086559,12.146801,13.220831,13.151861,13.809699
+video/traning/Suriya With Pacer(8).mp4,suriya,pacer target,8.000000,10.781112,10.834920,9.357600,10.618510,9.299099
+video/traning/Suriya_20.mp4,suriya,normal breathing filename,20.000000,14.334992,14.628549,15.471017,15.938040,15.449915

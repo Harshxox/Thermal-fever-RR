@@ -863,6 +863,26 @@
     },
     {
       "filename_reference_group": "all",
+      "method": "subject-held-out ordinary linear regression",
+      "analyzable": 74,
+      "total": 74,
+      "coverage": 1.0,
+      "mae_br_min": 2.023,
+      "bias_br_min": -0.044,
+      "within_2_br_min_fraction": 0.649
+    },
+    {
+      "filename_reference_group": "all",
+      "method": "subject-held-out two-layer MLP",
+      "analyzable": 74,
+      "total": 74,
+      "coverage": 1.0,
+      "mae_br_min": 2.317,
+      "bias_br_min": -0.002,
+      "within_2_br_min_fraction": 0.554
+    },
+    {
+      "filename_reference_group": "all",
       "method": "nasal luminance peak interval",
       "analyzable": 73,
       "total": 74,
@@ -923,6 +943,26 @@
     },
     {
       "filename_reference_group": "normal breathing filename",
+      "method": "subject-held-out ordinary linear regression",
+      "analyzable": 29,
+      "total": 29,
+      "coverage": 1.0,
+      "mae_br_min": 2.212,
+      "bias_br_min": -1.56,
+      "within_2_br_min_fraction": 0.586
+    },
+    {
+      "filename_reference_group": "normal breathing filename",
+      "method": "subject-held-out two-layer MLP",
+      "analyzable": 29,
+      "total": 29,
+      "coverage": 1.0,
+      "mae_br_min": 2.226,
+      "bias_br_min": -1.353,
+      "within_2_br_min_fraction": 0.586
+    },
+    {
+      "filename_reference_group": "normal breathing filename",
       "method": "nasal luminance peak interval",
       "analyzable": 28,
       "total": 29,
@@ -980,6 +1020,26 @@
       "mae_br_min": 1.995,
       "bias_br_min": 0.866,
       "within_2_br_min_fraction": 0.644
+    },
+    {
+      "filename_reference_group": "pacer target",
+      "method": "subject-held-out ordinary linear regression",
+      "analyzable": 45,
+      "total": 45,
+      "coverage": 1.0,
+      "mae_br_min": 1.901,
+      "bias_br_min": 0.934,
+      "within_2_br_min_fraction": 0.689
+    },
+    {
+      "filename_reference_group": "pacer target",
+      "method": "subject-held-out two-layer MLP",
+      "analyzable": 45,
+      "total": 45,
+      "coverage": 1.0,
+      "mae_br_min": 2.375,
+      "bias_br_min": 0.87,
+      "within_2_br_min_fraction": 0.533
     },
     {
       "filename_reference_group": "pacer target",
