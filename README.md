@@ -56,7 +56,23 @@ Open [the local dashboard](http://127.0.0.1:5051/). You can upload your own file
 
 **Interpretation.** The constant blend had the lowest overall error among these seven methods. Its fit on all development clips gave 80.5% weight to the nasal spectrum and 19.5% to ridge. Table 2 uses weights learned separately in each held-out fold. The blend improved on the spectrum by just 0.014 breaths/min. A paired 95% bootstrap interval for the difference (blend minus spectrum) was −0.132 to +0.108 breaths/min over 10,000 participant-group resamples of the held-out predictions. The interval includes zero. Ridge performed best on natural breathing, the spectrum performed best on paced breathing, and both neural networks had larger overall differences than ridge. Independent timed counts are needed to establish performance on new recordings. [Numerical results](research/breathing_blend_comparison.csv) · [Per-clip predictions and weights](research/breathing_blend_predictions.csv) · [Paper figure](research/breathing_blend_comparison.png)
 
-**Dashboard coverage.** With the saved nasal positions, the deployed quality checks accepted 22/74 development clips and 6/40 test clips. Those fractions answer a different question from Table 2: how often the dashboard had enough signal to report a usable rate. To evaluate accuracy on the test clips, enter an independently counted number of breaths for the exact interval in the worksheet and report both paired error and coverage. [Dashboard results](research/breathing_results.csv) · [Timed-count worksheet](research/timed_breath_counts.csv)
+### Breathing-rate loss comparison
+
+**Table 3. Prediction loss on the same 74 development clips.** Every clip contributes equally. The training objective describes how each model was fitted. The three numerical columns score its predictions against the provisional references, with each participant group held out during fitting. Lower values indicate closer agreement. [Per-clip predictions used for all three metrics](research/breathing_blend_predictions.csv)
+
+| Method | Training objective | MAE (breaths/min) | MSE (breaths/min)² | RMSE (breaths/min) |
+|---|---|---:|---:|---:|
+| Learned constant blend | Minimize absolute error when fitting one mixing weight | **1.814** | 9.663 | 3.108 |
+| Nasal spectrum | Direct frequency estimate, no model fitting | 1.828 | 10.667 | 3.266 |
+| Learned adaptive blend | Minimize absolute error when fitting disagreement-dependent weights | 1.910 | 10.305 | 3.210 |
+| Ordinary linear regression | Minimize squared error | 2.023 | 9.165 | 3.027 |
+| Ridge regression | Minimize squared error with an L2 penalty on coefficients | 2.025 | **8.772** | **2.962** |
+| MLP (seed 42) | Minimize squared error on standardized targets with an L2 weight penalty | 2.317 | 9.696 | 3.114 |
+| Waveform 1D CNN | Minimize mean squared error on standardized targets | 3.300 | 18.653 | 4.319 |
+
+Mean absolute error (MAE) answers “By how many breaths/min did a prediction miss its reference on average?” The **constant blend** scored lowest on this measure. Mean squared error (MSE) gives larger misses more weight. Root mean squared error (RMSE) takes its square root to return to breaths/min. **Ridge** scored lowest on both squared-error measures. The 40 timestamped clips remain outside this comparison because they lack matched reference counts.
+
+**Dashboard coverage.** With the saved nasal positions, the deployed quality checks accepted 22/74 development clips and 6/40 test clips. Those fractions describe how often the dashboard had enough signal to report a usable rate. To evaluate accuracy on the test clips, enter an independently counted number of breaths for the exact interval in the worksheet and report both paired error and coverage. [Dashboard results](research/breathing_results.csv) · [Timed-count worksheet](research/timed_breath_counts.csv)
 
 ### Heart-rate feasibility
 
